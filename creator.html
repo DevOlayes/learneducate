@@ -60,6 +60,14 @@
  .step-page[data-page="3"] .actions>div{flex:1}
  .step-page[data-page="3"] .actions .btn{padding:12px 15px}
 }
+
+/* Keep the creation journey readable on narrow screens too. */
+@media(max-width:540px){
+ .progress{justify-content:space-between;gap:3px;margin:21px auto 23px;padding:0 2px}
+ .stepdot{font-size:9px;gap:5px;white-space:nowrap;display:flex;align-items:center}
+ .stepdot .num{width:25px;height:25px;font-size:10px;flex:none}
+ .step-line{width:5vw;min-width:12px;flex:none}
+}
 </style>
 </head>
 <body>
