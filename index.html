@@ -366,9 +366,11 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .reading-progress{display:none}
  .letter-content .letter-date,.letter-content h2,.letter-content .letter-inner>p,.letter-content .signature,.memory-section h3,.memory-intro,.memory,.memory-caption{opacity:1!important;transform:none!important;transition:none!important}
 }
-\n</style>
+
+</style>
 </head>
-<body>\n<div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
 <section class="scene" id="scene" aria-label="A personalised letter waiting to be opened">
 <div class="kicker">A little something, made just for you</div>
 <div class="stage" id="stage">
@@ -416,7 +418,8 @@ const scene=document.getElementById('scene'),openBtn=document.getElementById('op
 let opened=false;
 function openLetter(){if(opened)return;opened=true;openBtn.disabled=true;scene.classList.add('opening');window.setTimeout(()=>{scene.classList.add('opened');letterContent.style.display='block';requestAnimationFrame(()=>{letterContent.style.transition='opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)';letterContent.style.opacity='1';letterContent.style.transform='translateY(0)';window.setTimeout(()=>scene.classList.add('reading'),450);window.setTimeout(()=>letterContent.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),300)})},2050)}
 function resetLetter(){opened=false;scene.classList.remove('opening','opened','reading');openBtn.disabled=false;letterContent.style.opacity='0';letterContent.style.transform='translateY(38px)';window.scrollTo({top:0,behavior:'smooth'});window.setTimeout(()=>{letterContent.style.display='none'},500)}
-openBtn.addEventListener('click',openLetter);againBtn.addEventListener('click',resetLetter);\n
+openBtn.addEventListener('click',openLetter);againBtn.addEventListener('click',resetLetter);
+
 const progressBar=document.getElementById('readingProgress');
 const revealTargets=document.querySelectorAll('.letter-date,.letter-inner h2,.letter-inner p,.signature,.memory-section h3,.memory-intro,.memory');
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
