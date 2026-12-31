@@ -63,28 +63,28 @@
             <h1>Good afternoon, Victor <span class="wave">✦</span></h1>
             <p class="welcome-subtitle">A fresh page, a clear mind. Let's make today count.</p>
           </div>
-          <button class="primary-button" type="button" aria-label="Add a new task (available in the next phase)"><span>＋</span> Add new task</button>
+          <button class="primary-button" id="addTaskButton" type="button" aria-label="Add a new task"><span>＋</span> Add new task</button>
         </section>
 
         <section class="stats-grid" aria-label="Task summary">
           <article class="stat-card stat-total">
             <div class="stat-top"><span>Total tasks</span><span class="stat-icon icon-lilac">▤</span></div>
-            <div class="stat-value">08</div>
+            <div class="stat-value" id="totalTasksValue">05</div>
             <div class="stat-foot"><span class="trend-neutral">Today</span><span>across all lists</span></div>
           </article>
           <article class="stat-card">
             <div class="stat-top"><span>Completed</span><span class="stat-icon icon-mint">✓</span></div>
-            <div class="stat-value">05</div>
+            <div class="stat-value" id="completedTasksValue">02</div>
             <div class="stat-foot"><span class="trend-up">62.5%</span><span>of your tasks</span></div>
           </article>
           <article class="stat-card">
             <div class="stat-top"><span>In progress</span><span class="stat-icon icon-blue">◷</span></div>
-            <div class="stat-value">02</div>
+            <div class="stat-value" id="pendingTasksValue">03</div>
             <div class="stat-foot"><span class="trend-neutral">Keep going</span><span>you're on track</span></div>
           </article>
           <article class="stat-card">
             <div class="stat-top"><span>Due today</span><span class="stat-icon icon-peach">⌁</span></div>
-            <div class="stat-value">03</div>
+            <div class="stat-value" id="dueTodayValue">0</div>
             <div class="stat-foot"><span class="trend-warm">One priority</span><span>needs your focus</span></div>
           </article>
         </section>
@@ -92,32 +92,16 @@
         <section class="dashboard-grid">
           <div class="panel task-panel" id="tasks">
             <div class="panel-heading">
-              <div><div class="section-kicker">YOUR WORK, AT A GLANCE</div><h2>Today's tasks <span class="heading-count">08</span></h2></div>
-              <button class="text-button" type="button">View all <span>↗</span></button>
+              <div><div class="section-kicker">YOUR WORK, AT A GLANCE</div><h2>My tasks <span class="heading-count" id="headingTaskCount">05</span></h2></div>
+              <button class="text-button" id="viewAllTasks" type="button">View all <span>↗</span></button>
             </div>
             <div class="task-tabs" role="tablist" aria-label="Task status">
-              <button class="task-tab selected" type="button" role="tab" aria-selected="true">All <span>8</span></button>
-              <button class="task-tab" type="button" role="tab" aria-selected="false">In progress <span>2</span></button>
-              <button class="task-tab" type="button" role="tab" aria-selected="false">Completed <span>5</span></button>
+              <button class="task-tab selected" type="button" role="tab" data-filter="all" aria-selected="true">All <span id="allTabCount">5</span></button>
+              <button class="task-tab" type="button" role="tab" data-filter="pending" aria-selected="false">Pending <span id="pendingTabCount">3</span></button>
+              <button class="task-tab" type="button" role="tab" data-filter="completed" aria-selected="false">Completed <span id="completedTabCount">2</span></button>
             </div>
-            <div class="task-list">
-              <article class="task-row">
-                <span class="task-check done">✓</span><div class="task-copy"><strong>Review project proposal</strong><span><i class="category-dot dot-orange"></i> Work <b>·</b> <s>9:00 AM</s></span></div><span class="priority priority-high">High</span><span class="task-menu">···</span>
-              </article>
-              <article class="task-row">
-                <span class="task-check done">✓</span><div class="task-copy"><strong>Read 20 pages of a book</strong><span><i class="category-dot dot-violet"></i> Personal <b>·</b> <s>10:30 AM</s></span></div><span class="priority priority-low">Low</span><span class="task-menu">···</span>
-              </article>
-              <article class="task-row">
-                <span class="task-check"></span><div class="task-copy"><strong>Finish homepage wireframe</strong><span><i class="category-dot dot-orange"></i> Work <b>·</b> 1:30 PM</span></div><span class="priority priority-high">High</span><span class="task-menu">···</span>
-              </article>
-              <article class="task-row">
-                <span class="task-check"></span><div class="task-copy"><strong>Practise JavaScript for 30 min</strong><span><i class="category-dot dot-green"></i> Learning <b>·</b> 3:00 PM</span></div><span class="priority priority-medium">Medium</span><span class="task-menu">···</span>
-              </article>
-              <article class="task-row">
-                <span class="task-check done">✓</span><div class="task-copy"><strong>Organise weekly notes</strong><span><i class="category-dot dot-violet"></i> Personal <b>·</b> <s>Yesterday</s></span></div><span class="priority priority-low">Low</span><span class="task-menu">···</span>
-              </article>
-            </div>
-            <div class="panel-bottom"><span class="bottom-check">✓</span> You're building great momentum. Keep it up!</div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+            <div class="panel-bottom" id="taskFeedback"><span class="bottom-check">✓</span> Add a task to start building momentum.</div>
           </div>
 
           <aside class="right-column">
@@ -141,6 +125,26 @@
       </div>
     </main>
   </div>
+
+  <dialog class="task-dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form class="task-form" id="taskForm">
+      <div class="dialog-heading">
+        <div><div class="section-kicker">YOUR DAY, YOUR WAY</div><h2 id="taskDialogTitle">Add a new task</h2></div>
+        <button class="dialog-close" id="closeTaskDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <label for="taskTitle">Task title</label>
+      <input id="taskTitle" name="title" type="text" maxlength="100" placeholder="What needs to get done?" required />
+      <label for="taskDescription">Description <span>(optional)</span></label>
+      <textarea id="taskDescription" name="description" rows="3" maxlength="500" placeholder="Add a few details..."></textarea>
+      <label for="taskDueDate">Due date <span>(optional)</span></label>
+      <input id="taskDueDate" name="dueDate" type="date" />
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancelTask" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save task</button>
+      </div>
+      <p class="form-error" id="taskFormError" role="alert"></p>
+    </form>
+  </dialog>
   <script src="./app.js"></script>
 </body>
 </html>
