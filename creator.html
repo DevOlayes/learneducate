@@ -68,6 +68,17 @@
  .stepdot .num{width:25px;height:25px;font-size:10px;flex:none}
  .step-line{width:5vw;min-width:12px;flex:none}
 }
+
+/* Icon-led personal touches: each option group has a clear, consistent header. */
+.touch-heading{align-items:center;gap:14px;margin-bottom:18px}
+.touch-icon{width:46px;height:46px;flex:none;border-radius:13px;background:#f1e7d9;color:#854743;display:grid;place-items:center}
+.touch-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.touch-heading h3{font:700 19px "DM Sans",sans-serif;letter-spacing:-.015em;margin:0 0 4px;color:#382f2a}
+.touch-heading p{font-size:11px;line-height:1.5}
+.font-choice{min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:14px 15px}
+.font-choice.active{padding:13px 14px}
+.memory-upload{margin-top:2px}
+@media(max-width:540px){.touch-heading{gap:11px;align-items:center}.touch-icon{width:42px;height:42px;border-radius:12px}.touch-heading>div{width:auto;flex:1}.touch-heading h3{font-size:18px}.section-status{margin:0;align-self:center}.font-choice{min-height:84px;padding:12px}.font-choice.active{padding:11px}}
 </style>
 </head>
 <body>
@@ -113,7 +124,7 @@
 <div class="step-page hidden" data-page="3">
 <div class="panel-head"><h2>Add your personal touches.</h2><p>These extras are optional. Your letter is already special without them.</p></div>
 <section class="touch-section" id="writingStyle" aria-labelledby="writingStyleTitle">
-<div class="touch-heading"><span class="touch-number">01</span><div><h3 id="writingStyleTitle">Choose your writing style</h3><p>Pick the look that feels right for your message. You can change it any time.</p></div><span class="section-status" id="fontStatus">Selected</span></div>
+<div class="touch-heading"><span class="touch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><div><h3 id="writingStyleTitle">Font</h3><p>Choose how the words in your letter will look.</p></div><span class="section-status" id="fontStatus">Selected</span></div>
 <div class="font-grid">
 <button class="font-choice active" data-font="Caveat"><b style="font-family:Caveat">Handwritten</b><span>Warm & personal</span></button>
 <button class="font-choice" data-font="Great Vibes"><b style="font-family:'Great Vibes'">Elegant script</b><span>Soft & romantic</span></button>
@@ -121,14 +132,14 @@
 <button class="font-choice" data-font="Quicksand"><b style="font-family:Quicksand">Modern</b><span>Clean & friendly</span></button>
 </div></section>
 <section class="touch-section memory-section" id="memoryUpload" aria-labelledby="memoryTitle">
-<div class="touch-heading"><span class="touch-number">02</span><div><h3 id="memoryTitle">Add your photos and memories</h3><p>Bring the letter to life with up to 3 photographs. Your recipient will see them with your message, like a small memory album. This is optional — you can continue without photos.</p></div><span class="section-status" id="photoStatus">Not added</span></div>
+<div class="touch-heading"><span class="touch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><div><h3 id="memoryTitle">Upload memories</h3><p>Add up to 3 photographs to share special moments with your recipient. This is optional.</p></div><span class="section-status" id="photoStatus">Not added</span></div>
 <label class="uploadbox memory-upload" for="photoInput"><span class="upload-icon-large" aria-hidden="true">▧</span><strong>Choose photos from your device</strong><small>Tap here to select pictures from your phone or computer.</small><span class="upload-cta">Select photos</span></label>
 <input class="hidden" id="photoInput" type="file" accept="image/*" multiple>
 <div class="photo-list" id="photoList" aria-live="polite"></div>
 <div class="upload-footnote">You can add up to 3 photos. After selecting them, check the thumbnails below and add a short caption if you wish.</div>
 </section>
 <section class="touch-section" id="backgroundMusic" aria-labelledby="musicTitle">
-<div class="touch-heading"><span class="touch-number">03</span><div><h3 id="musicTitle">Choose background music</h3><p>Select a gentle soundtrack, or leave the letter silent. Music is optional.</p></div><span class="section-status">Optional</span></div>
+<div class="touch-heading"><span class="touch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><div><h3 id="musicTitle">Music</h3><p>Choose a soundtrack for the letter, or keep it silent.</p></div><span class="section-status">Optional</span></div>
 <div class="sound-list">
 <label class="sound-option"><input type="radio" name="sound" value="none" checked><span>No music</span><small>Silent letter</small></label>
 <label class="sound-option"><input type="radio" name="sound" value="soft-piano"><span>Soft piano</span><small>Gentle & calm</small></label>
