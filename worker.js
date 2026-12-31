@@ -34,6 +34,8 @@ async function publishLetter(request, env) {
 }
 function renderPublishedLetter(letter) {
   let page = recipient;
+  const occasion = String(letter.occasion || "").trim().toLowerCase();
+  const holiday = occasion.includes("christmas") ? "christmas" : (occasion.includes("new year") ? "new-year" : "classic");
   const font = ["Caveat","Great Vibes","Playfair Display","Quicksand"].includes(letter.font_family) ? letter.font_family : "Caveat";
   const date = new Date(letter.published_at || Date.now()).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
   const greeting = escapeHtml(letter.greeting || "A little note for you,");
@@ -53,7 +55,42 @@ function renderPublishedLetter(letter) {
   }
   page=page.replace('<div class="instruction">Turn your sound up. There’s music. (Coming soon)</div>',"");
   page=page.replace("<title>A Little Keepsake</title>","<title>"+escapeHtml(letter.title)+" | Lexora</title>");
-  page=page.replace('</style>',' .published-message{font-size:clamp(22px,4.5vw,30px);line-height:1.6;color:#55453a}.memory-photo img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;border-radius:5px} </style>');
+  page=page.replace("<body>","<body class=\"theme-"+holiday+"\">");
+  let holidayCss = "";
+  if(holiday==="christmas") holidayCss = `
+    body.theme-christmas{background:radial-gradient(ellipse at 50% 8%,#f8f1df 0,#d9e4d8 48%,#183d35 100%);--wine:#9d3038;--gold:#d5b66b}
+    body.theme-christmas .scene:before{border-color:#f5ead4aa}body.theme-christmas .scene:after{border-color:#fff4}
+    body.theme-christmas .kicker{color:#f8f1df}
+    body.theme-christmas .bear{display:none}
+    body.theme-christmas .env-back{background:linear-gradient(145deg,#f8f0dc,#d9e6d7)}
+    body.theme-christmas .env-pocket{background:linear-gradient(145deg,#a8323d,#6d202c)}
+    body.theme-christmas .flap-front,body.theme-christmas .flap-back{background:linear-gradient(155deg,#f4e7c9,#d8e5d5)}
+    body.theme-christmas .seal{background:radial-gradient(circle at 33% 26%,#d9bd73,#9d3038 55%,#641d2b)}
+    body.theme-christmas .stamp{background:linear-gradient(135deg,#e7d4a8,#b9d0b8);border-color:#a8323d;color:#8e2834}
+    body.theme-christmas .cover-copy h1{color:#285b43}body.theme-christmas .cover-copy p{color:#8e2834}
+    body.theme-christmas .letter-content{background:linear-gradient(110deg,#fffaf0,#f0f3e8 52%,#fffaf0);border-color:#b7c9ae}
+    body.theme-christmas .letter-content h2,body.theme-christmas .memory-section h3{color:#9b3038}
+    body.theme-christmas .signature{color:#286044}
+    body.theme-christmas .scene:after{content:"✦  ❄  ✦  ❄  ✦";display:grid;place-items:start center;padding-top:8vh;color:#fff9;font-size:clamp(20px,4vw,34px);letter-spacing:1.1em;pointer-events:none}
+  `;
+  if(holiday==="new-year") holidayCss = `
+    body.theme-new-year{background:radial-gradient(ellipse at 50% 10%,#27365d 0,#101a35 55%,#080e20 100%);--paper:#fff5d9;--gold:#e5bd68}
+    body.theme-new-year .scene:before{border-color:#e8c97899}body.theme-new-year .scene:after{border-color:#e8c97855}
+    body.theme-new-year .kicker{color:#f2d990}
+    body.theme-new-year .bear{display:none}
+    body.theme-new-year .env-back{background:linear-gradient(145deg,#f7e7b7,#c99e4e)}
+    body.theme-new-year .env-pocket{background:linear-gradient(145deg,#24375f,#111d3b)}
+    body.theme-new-year .flap-front,body.theme-new-year .flap-back{background:linear-gradient(155deg,#fff0c6,#d9ad5a)}
+    body.theme-new-year .seal{background:radial-gradient(circle at 33% 26%,#f8df9c,#b88b36 55%,#76511c);color:#172344}
+    body.theme-new-year .stamp{background:linear-gradient(135deg,#f6e8bd,#d6b15d);border-color:#e7c66e;color:#26375e}
+    body.theme-new-year .cover-copy h1{color:#192849}body.theme-new-year .cover-copy p{color:#70511c}
+    body.theme-new-year .airmail{color:#20345c;border-color:#526b98}
+    body.theme-new-year .letter-content{background:linear-gradient(110deg,#fff8e5,#f1e2bc 52%,#fff8e5);border-color:#d4b66e}
+    body.theme-new-year .letter-content h2,body.theme-new-year .memory-section h3{color:#263b68}
+    body.theme-new-year .signature{color:#9b742b}
+    body.theme-new-year .scene:after{content:"✦  ✧  2027  ✧  ✦";display:grid;place-items:start center;padding-top:8vh;color:#f3d98f;font:700 clamp(18px,4vw,30px) Georgia;letter-spacing:.35em;pointer-events:none}
+  `;
+  page=page.replace('</style>',holidayCss+' .published-message{font-size:clamp(22px,4.5vw,30px);line-height:1.6;color:#55453a}.memory-photo img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;border-radius:5px} </style>');
   return page;
 }
 export default {
