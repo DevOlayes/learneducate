@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e6">
+<title>Create a keepsake | Little Keepsake Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@400;500;600;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#342d29;--muted:#897c70;--paper:#fbf8f1;--line:#e9e0d3;--gold:#c59a56;--wine:#8e4140;--green:#526b5c;--shadow:0 18px 55px #59442a12}
+*{box-sizing:border-box}body{margin:0;background:#f6f2eb;color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:70px;background:#fffdfa;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:10px;font:700 19px "Playfair Display",serif}.brandmark{width:34px;height:34px;border-radius:11px;background:#8e4140;color:#fff;display:grid;place-items:center;font-size:18px}.top-note{font-size:12px;color:var(--muted)}.shell{max-width:1120px;margin:0 auto;padding:36px 22px 70px}.intro{text-align:center;margin:10px auto 30px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a17e4c;font-weight:800}.intro h1{font:600 clamp(32px,5vw,48px)/1.12 "Playfair Display",serif;margin:12px 0 10px}.intro p{color:var(--muted);font-size:14px;margin:0}.progress{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 30px;max-width:720px}.stepdot{display:flex;align-items:center;gap:9px;color:#a69a8c;font-size:11px;font-weight:700;white-space:nowrap}.stepdot .num{width:28px;height:28px;border:1px solid #d9cfc1;border-radius:50%;display:grid;place-items:center;background:#fff}.stepdot.active{color:#7f3d3b}.stepdot.active .num{background:#8e4140;color:#fff;border-color:#8e4140}.stepdot.done .num{background:#526b5c;color:#fff;border-color:#526b5c}.step-line{height:1px;width:min(8vw,70px);background:#ded4c6}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}.panel,.preview-panel{background:#fffdfa;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:clamp(20px,4vw,34px);min-height:530px}.preview-panel{padding:20px;position:sticky;top:90px}.panel-head{margin-bottom:24px}.panel-head h2{font:600 25px "Playfair Display",serif;margin:0 0 7px}.panel-head p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.occasion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.occasion{border:1px solid var(--line);background:#fff;border-radius:13px;padding:16px 12px;text-align:left;min-height:112px;transition:.2s;position:relative}.occasion:hover{border-color:#c9a36c;transform:translateY(-2px)}.occasion.selected{border:2px solid #8e4140;background:#fff9f5;padding:15px 11px}.occasion .emoji{font-size:25px;display:block;margin-bottom:10px}.occasion strong{display:block;font-size:13px}.occasion small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.occasion.selected:after{content:"✓";position:absolute;right:10px;top:9px;width:19px;height:19px;border-radius:50%;background:#8e4140;color:white;font-size:11px;display:grid;place-items:center}.field{margin:0 0 18px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;margin-bottom:8px}.hint{font-size:10px;color:#9a8d80;font-weight:400}.field input,.field textarea,.field select{width:100%;border:1px solid #e3dace;background:#fff;border-radius:10px;padding:12px 13px;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b98d55;box-shadow:0 0 0 3px #c59a561a}.field textarea{min-height:175px;resize:vertical;line-height:1.7}.field textarea.short{min-height:85px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.chip{border:1px solid #e5d9c9;background:#fffaf3;color:#765b42;border-radius:30px;padding:8px 12px;font-size:11px}.chip:hover{border-color:#b98d55}.ai-card{border:1px solid #ead9bd;background:linear-gradient(120deg,#fff9ed,#fbf3e5);border-radius:13px;padding:15px;margin:8px 0 20px;display:flex;gap:12px;align-items:flex-start}.ai-icon{width:34px;height:34px;border-radius:11px;background:#ead6b3;display:grid;place-items:center;flex:none}.ai-card strong{font-size:12px}.ai-card p{font-size:11px;color:#847564;line-height:1.5;margin:4px 0 9px}.ai-card button{border:0;background:#8e4140;color:white;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:700}.ai-card button:disabled{opacity:.55;cursor:not-allowed}.uploadbox{border:1px dashed #d5c5ae;border-radius:13px;background:#fffaf3;padding:20px;text-align:center;cursor:pointer}.uploadbox:hover{border-color:#b98d55}.uploadbox .uploadicon{font-size:25px}.uploadbox strong{display:block;font-size:12px;margin:6px 0}.uploadbox small{font-size:10px;color:var(--muted)}.photo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.photo-item{position:relative;border:1px solid var(--line);border-radius:10px;padding:5px;background:white}.photo-item img{width:100%;height:90px;object-fit:cover;border-radius:6px;display:block}.photo-item input{width:100%;border:0;padding:7px 2px 3px;font-size:10px;outline:none}.remove-photo{position:absolute;right:8px;top:8px;border:0;background:#332a26c9;color:#fff;border-radius:50%;width:22px;height:22px}.sound-list{display:grid;gap:9px}.sound-option{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:11px;background:white}.sound-option input{accent-color:#8e4140}.sound-option span{font-size:12px;font-weight:600;flex:1}.sound-option small{font-size:10px;color:var(--muted)}.sound-note{font-size:10px;color:#8d7e6e;line-height:1.55;margin-top:10px}.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.font-choice{border:1px solid var(--line);border-radius:11px;background:white;padding:13px;text-align:left}.font-choice.active{border:2px solid #8e4140;padding:12px;background:#fff9f5}.font-choice span{display:block;font-size:10px;color:var(--muted);margin-top:5px;font-family:"DM Sans"}.font-choice b{font-size:20px;font-weight:500}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}.btn{border:0;border-radius:30px;padding:13px 20px;font-size:11px;font-weight:800;letter-spacing:.04em}.btn.primary{background:#8e4140;color:#fff;box-shadow:0 6px 15px #8e41402b}.btn.primary:hover{background:#733332}.btn.secondary{background:#f3eee6;color:#675b50}.btn:disabled{opacity:.5;cursor:not-allowed}.save-state{font-size:10px;color:#8a7d70}.preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.preview-title strong{font:600 17px "Playfair Display",serif}.live{font-size:9px;color:#526b5c;font-weight:800;letter-spacing:.1em}.preview-card{border-radius:13px;background:linear-gradient(145deg,#fff9eb,#f0e3ca);border:1px solid #e4d4b7;min-height:390px;padding:22px 18px;position:relative;overflow:hidden}.preview-stamp{position:absolute;right:17px;top:16px;border:1px dashed #a75a50;color:#985149;padding:7px;font-size:9px;transform:rotate(6deg)}.preview-eyebrow{font-size:8px;letter-spacing:.2em;color:#8c7558;text-transform:uppercase}.preview-card h3{font:500 31px "Great Vibes",cursive;color:#754840;text-align:center;margin:60px 0 6px}.preview-to{text-align:center;font-size:10px;color:#8a765f}.preview-message{font:500 19px/1.45 "Caveat",cursive;white-space:pre-wrap;margin:28px 3px 15px;color:#514137;min-height:110px}.preview-sign{text-align:right;font:22px "Caveat",cursive;color:#8e4140}.preview-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.preview-photos img{width:100%;height:85px;object-fit:cover;border:5px solid white;box-shadow:0 3px 8px #4c392322}.preview-footer{text-align:center;font-size:8px;letter-spacing:.16em;color:#9b896e;margin-top:25px}.preview-help{font-size:10px;color:var(--muted);line-height:1.5;margin:13px 2px 0}.hidden{display:none!important}.preview-overlay{position:fixed;inset:0;background:#211b18b8;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.preview-overlay.show{display:flex}.preview-modal{background:#fffdfa;border-radius:18px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:24px}.preview-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.preview-modal-head h2{font:600 23px "Playfair Display",serif;margin:0}.close-preview{border:0;background:#f0eae1;border-radius:50%;width:34px;height:34px;font-size:18px}.full-preview{background:linear-gradient(145deg,#fff9eb,#f0e3ca);padding:clamp(25px,6vw,55px);border:1px solid #e4d4b7;min-height:400px}.full-preview h3{font:500 42px "Great Vibes",cursive;text-align:center;color:#754840;margin:30px 0 8px}.full-preview .preview-message{font-size:25px;line-height:1.5}.full-preview .preview-photos img{height:140px}.notice{background:#f4efe7;border-radius:10px;padding:12px;font-size:11px;color:#766a5e;line-height:1.5;margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-panel{position:static;order:-1}.preview-card{min-height:300px}.preview-card h3{margin-top:42px}.preview-message{min-height:70px}.preview-photos img{height:70px}}
+@media(max-width:540px){.shell{padding:24px 13px 45px}.topbar{height:60px;padding:0 15px}.top-note{font-size:10px}.progress{gap:4px}.stepdot{font-size:0;gap:0}.stepdot .num{font-size:10px}.step-line{width:9vw}.occasion-grid{grid-template-columns:repeat(2,1fr);gap:9px}.occasion{min-height:100px;padding:13px 10px}.occasion.selected{padding:12px 9px}.two-col{grid-template-columns:1fr;gap:0}.panel{padding:20px 16px;min-height:0}.preview-panel{padding:14px}.preview-card{min-height:270px}.actions{position:sticky;bottom:0;background:#fffdfa;padding:14px 0 3px;z-index:5}.save-state{max-width:95px;line-height:1.4}.font-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">♡</span> Little Keepsake</div><div class="top-note">Your little story starts here</div></header>
+<main class="shell">
+<div class="intro"><div class="eyebrow">A little space to create something meaningful</div><h1>Let's make something special.</h1><p>No design skills needed. Just choose an occasion and make it yours.</p></div>
+<div class="progress" aria-label="Creation progress">
+<div class="stepdot active" data-stepdot="1"><span class="num">1</span> Occasion</div><div class="step-line"></div>
+<div class="stepdot" data-stepdot="2"><span class="num">2</span> Your message</div><div class="step-line"></div>
+<div class="stepdot" data-stepdot="3"><span class="num">3</span> Personal touches</div><div class="step-line"></div>
+<div class="stepdot" data-stepdot="4"><span class="num">4</span> Preview</div>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="step-page" data-page="1">
+<div class="panel-head"><h2>What are we celebrating?</h2><p>Choose the kind of message you want to send. We'll help you get started.</p></div>
+<div class="occasion-grid">
+<button class="occasion selected" data-occasion="Birthday" data-emoji="🎂"><span class="emoji">🎂</span><strong>Birthday</strong><small>A day worth celebrating</small></button>
+<button class="occasion" data-occasion="Love & affection" data-emoji="💌"><span class="emoji">💌</span><strong>Love & affection</strong><small>Say what is in your heart</small></button>
+<button class="occasion" data-occasion="Anniversary" data-emoji="🌹"><span class="emoji">🌹</span><strong>Anniversary</strong><small>Celebrate your story</small></button>
+<button class="occasion" data-occasion="New Year" data-emoji="✨"><span class="emoji">✨</span><strong>New Year</strong><small>Fresh wishes and new beginnings</small></button>
+<button class="occasion" data-occasion="Christmas" data-emoji="🎄"><span class="emoji">🎄</span><strong>Christmas</strong><small>Send a little warmth</small></button>
+<button class="occasion" data-occasion="Thank you" data-emoji="🌼"><span class="emoji">🌼</span><strong>Thank you</strong><small>Let someone feel appreciated</small></button>
+<button class="occasion" data-occasion="Congratulations" data-emoji="🥂"><span class="emoji">🥂</span><strong>Congratulations</strong><small>Celebrate their achievement</small></button>
+<button class="occasion" data-occasion="Just because" data-emoji="💛"><span class="emoji">💛</span><strong>Just because</strong><small>No special reason needed</small></button>
+<button class="occasion" data-occasion="Custom message" data-emoji="✍️"><span class="emoji">✍️</span><strong>Something else</strong><small>Create your own occasion</small></button>
+</div>
+<div class="actions"><span class="save-state">You can change this later.</span><button class="btn primary next">Continue →</button></div>
+</div>
+<div class="step-page hidden" data-page="2">
+<div class="panel-head"><h2>Put your feelings into words.</h2><p>Don't worry about getting it perfect. Start with a suggestion, then make it sound like you.</p></div>
+<div class="two-col">
+<div class="field"><label for="recipient">Who is it for?</label><input id="recipient" placeholder="e.g. Sarah"></div>
+<div class="field"><label for="sender">Your name</label><input id="sender" placeholder="e.g. Alex"></div>
+</div>
+<div class="field"><label for="greeting">Greeting <span class="hint">You can edit this</span></label><input id="greeting" value="My dearest," placeholder="Dear..."></div>
+<div class="field"><label for="message">Your message <span class="hint" id="count">0 / 1800</span></label><textarea id="message" maxlength="1800" placeholder="Write from the heart..."></textarea></div>
+<div class="suggestions" id="suggestions">
+<button class="chip" data-copy="birthday">A warm birthday wish</button><button class="chip" data-copy="short">Keep it short & sweet</button><button class="chip" data-copy="heartfelt">Make it heartfelt</button>
+</div>
+<div class="ai-card"><div class="ai-icon">✦</div><div><strong>Need a little help writing?</strong><p>Our AI writing helper will turn a few simple thoughts into a personal message. You stay in control and can edit every word.</p><button type="button" disabled title="AI writing will be connected in a later build">AI writing assistant · Coming soon</button></div></div>
+<div class="actions"><button class="btn secondary back">← Back</button><span class="save-state">Your words are saved on this device.</span><button class="btn primary next">Continue →</button></div>
+</div>
+<div class="step-page hidden" data-page="3">
+<div class="panel-head"><h2>Add your personal touches.</h2><p>These extras are optional. Your letter is already special without them.</p></div>
+<div class="field"><label>Choose your writing style</label><div class="font-grid">
+<button class="font-choice active" data-font="Caveat"><b style="font-family:Caveat">Handwritten</b><span>Warm & personal</span></button>
+<button class="font-choice" data-font="Great Vibes"><b style="font-family:'Great Vibes'">Elegant script</b><span>Soft & romantic</span></button>
+<button class="font-choice" data-font="Playfair Display"><b style="font-family:'Playfair Display'">Classic</b><span>Timeless & refined</span></button>
+<button class="font-choice" data-font="Quicksand"><b style="font-family:Quicksand">Modern</b><span>Clean & friendly</span></button>
+</div></div>
+<div class="field"><label>Share a few photographs <span class="hint">Optional · up to 3 in this preview</span></label>
+<label class="uploadbox" for="photoInput"><span class="uploadicon">▧</span><strong>Add your favourite memories</strong><small>Choose photos from your phone or computer</small></label><input class="hidden" id="photoInput" type="file" accept="image/*" multiple><div class="photo-list" id="photoList"></div>
+</div>
+<div class="field"><label>Background music <span class="hint">Optional</span></label>
+<div class="sound-list">
+<label class="sound-option"><input type="radio" name="sound" value="none" checked><span>No music</span><small>Silent letter</small></label>
+<label class="sound-option"><input type="radio" name="sound" value="soft-piano"><span>Soft piano</span><small>Gentle & calm</small></label>
+<label class="sound-option"><input type="radio" name="sound" value="warm-acoustic"><span>Warm acoustic</span><small>Bright & tender</small></label>
+<label class="sound-option"><input type="radio" name="sound" value="celebration"><span>Celebration</span><small>Joyful & uplifting</small></label>
+</div><p class="sound-note">Music choices are being prepared. In the finished experience, recipients will be able to start, pause, or mute the soundtrack. Music will never start unexpectedly.</p>
+</div>
+<div class="actions"><button class="btn secondary back">← Back</button><span class="save-state">You can skip anything here.</span><button class="btn primary next">Preview my letter →</button></div>
+</div>
+<div class="step-page hidden" data-page="4">
+<div class="panel-head"><h2>Look what you've made.</h2><p>Take a moment to check your message. You can go back and change anything.</p></div>
+<div class="notice">This is a preview of your letter's content and style. The animated envelope and recipient experience will be applied when your letter is published.</div>
+<div class="actions"><button class="btn secondary back">← Edit my letter</button><button class="btn primary" id="openPreview">Open full preview ↗</button></div>
+<div class="notice" style="margin-top:16px"><strong>Next step:</strong> Publishing and unique share links will be connected after we build secure online saving for letters and uploaded photos. Your draft is currently saved only in this browser.</div>
+</div>
+</section>
+<aside class="preview-panel">
+<div class="preview-title"><strong>Your letter</strong><span class="live">● LIVE PREVIEW</span></div>
+<div class="preview-card" id="miniPreview">
+<div class="preview-stamp" id="pEmoji">🎂</div><div class="preview-eyebrow" id="pOccasion">A little birthday note</div>
+<h3 id="pHeading">A letter for you</h3><div class="preview-to" id="pTo">For someone special</div>
+<div class="preview-message" id="pMessage">Your message will appear here as you write it…</div>
+<div class="preview-sign" id="pSign">With love,</div><div class="preview-photos" id="pPhotos"></div><div class="preview-footer">MADE WITH LOVE · JUST FOR YOU</div>
+</div>
+<p class="preview-help">This preview updates as you make changes. Your recipient will see the finished keepsake, not these editing controls.</p>
+</aside>
+</div>
+</main>
+<div class="preview-overlay" id="previewOverlay"><div class="preview-modal"><div class="preview-modal-head"><h2>Your keepsake preview</h2><button class="close-preview" id="closePreview" aria-label="Close preview">×</button></div><div class="full-preview" id="fullPreview"></div><div class="notice">This is a content preview. The animated envelope, music playback and shareable publishing flow will be connected in the next implementation stage.</div></div></div>
+<script>
+(function(){
+const state={step:1,occasion:"Birthday",emoji:"🎂",font:"Caveat",photos:[],sound:"none"};
+const $=id=>document.getElementById(id);
+const templates={
+birthday:{greeting:"Happy birthday,",message:"I hope today reminds you how loved and appreciated you are. May this new chapter bring you beautiful surprises, genuine happiness, and countless reasons to smile. You deserve all the good things life has to offer."},
+"Love & affection":{greeting:"My dearest,",message:"There are so many things I could say, but the most important is this: you make life brighter simply by being in it. I hope you never forget how special you are to me."},
+Anniversary:{greeting:"To us,",message:"Every chapter of our story means something to me. Thank you for the memories we have made, the lessons we have learned, and the little moments that make our journey ours. Here's to everything still ahead."},
+"New Year":{greeting:"Here's to a new beginning,",message:"May this new year bring you fresh hope, beautiful opportunities, good health, and moments that make your heart feel full. I am wishing you a year that is kinder, brighter, and full of reasons to smile."},
+Christmas:{greeting:"Merry Christmas,",message:"Wishing you a season filled with warmth, peace, laughter, and the people who make life beautiful. May the little things bring you the biggest joy, today and always."},
+"Thank you":{greeting:"With a grateful heart,",message:"I wanted to take a moment to say thank you. Your kindness has meant more than you probably realise, and I truly appreciate the difference you have made. I am grateful for you."},
+Congratulations:{greeting:"You did it!",message:"This moment is a reminder of what dedication, courage, and patience can achieve. I am so proud of you. I hope you take time to celebrate just how far you have come."},
+"Just because":{greeting:"A little note for you,",message:"No special occasion is needed to remind someone that they matter. I was thinking of you and wanted to send a little warmth your way. I hope this makes you smile."},
+"Custom message":{greeting:"Hello,",message:""}
+};
+function val(id){return $(id).value.trim()}
+function updatePreview(){
+const message=val("message");
+$("pEmoji").textContent=state.emoji;
+$("pOccasion").textContent="A little "+state.occasion.toLowerCase()+" note";
+$("pHeading").textContent=state.occasion==="Love & affection"?"A note from the heart":"A letter for you";
+$("pTo").textContent=val("recipient")?"For "+val("recipient"):"For someone special";
+$("pMessage").textContent=message||"Your message will appear here as you write it…";
+$("pSign").textContent=val("sender")?"With love, "+val("sender"):"With love,";
+$("pMessage").style.fontFamily=state.font;
+$("pSign").style.fontFamily=state.font;
+$("pPhotos").innerHTML="";
+state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption||"A memory";$("pPhotos").appendChild(img)});
+$("count").textContent=message.length+" / 1800";
+try{localStorage.setItem("littleKeepsakeDraft",JSON.stringify({occasion:state.occasion,emoji:state.emoji,font:state.font,recipient:val("recipient"),sender:val("sender"),greeting:val("greeting"),message:val("message"),sound:state.sound,photos:state.photos.map(p=>({caption:p.caption,url:p.url}))}))}catch(e){$("count").textContent=message.length+" / 1800 · storage full"}
+}
+function showStep(n){state.step=n;document.querySelectorAll(".step-page").forEach(p=>p.classList.toggle("hidden",Number(p.dataset.page)!==n));document.querySelectorAll("[data-stepdot]").forEach(d=>{const k=Number(d.dataset.stepdot);d.classList.toggle("active",k===n);d.classList.toggle("done",k<n);d.querySelector(".num").textContent=k<n?"✓":String(k)});window.scrollTo({top:0,behavior:"smooth"});updatePreview()}
+document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.occasion=b.dataset.occasion;state.emoji=b.dataset.emoji;const t=templates[state.occasion];$("greeting").value=t.greeting;$("message").value=t.message;updatePreview()}));
+document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{if(state.step===2&&!val("message")){$("message").focus();$("message").placeholder="Add a few words first, or choose a suggested message below.";return}showStep(Math.min(4,state.step+1))}));
+document.querySelectorAll(".back").forEach(b=>b.addEventListener("click",()=>showStep(Math.max(1,state.step-1))));
+["recipient","sender","greeting","message"].forEach(id=>$(id).addEventListener("input",updatePreview));
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{$("message").value=templates[state.occasion][b.dataset.copy]||templates[state.occasion].message;updatePreview()}));
+document.querySelectorAll(".font-choice").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".font-choice").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.font=b.dataset.font;updatePreview()}));
+document.querySelectorAll('input[name="sound"]').forEach(b=>b.addEventListener("change",()=>{state.sound=b.value;updatePreview()}));
+$("photoInput").addEventListener("change",e=>{const files=Array.from(e.target.files||[]).slice(0,3-state.photos.length);files.forEach(file=>{if(!file.type.startsWith("image/"))return;const reader=new FileReader();reader.onload=()=>{state.photos.push({url:reader.result,caption:file.name});renderPhotos();updatePreview()};reader.readAsDataURL(file)});e.target.value=""});
+function renderPhotos(){$("photoList").innerHTML="";state.photos.forEach((p,i)=>{const wrap=document.createElement("div");wrap.className="photo-item";const img=document.createElement("img");img.src=p.url;const input=document.createElement("input");input.value=p.caption;input.placeholder="Add a caption";input.addEventListener("input",()=>{state.photos[i].caption=input.value;updatePreview()});const remove=document.createElement("button");remove.className="remove-photo";remove.type="button";remove.textContent="×";remove.addEventListener("click",()=>{state.photos.splice(i,1);renderPhotos();updatePreview()});wrap.append(img,input,remove);$("photoList").appendChild(wrap)})}
+function openFullPreview(){const target=$("fullPreview");target.innerHTML="";const title=document.createElement("h3");title.textContent=val("greeting")||"A letter for you";const to=document.createElement("p");to.style.textAlign="center";to.style.color="#8a765f";to.textContent=val("recipient")?"For "+val("recipient"):"For someone special";const body=document.createElement("div");body.className="preview-message";body.style.fontFamily=state.font;body.textContent=val("message")||"Your message will appear here.";const sign=document.createElement("div");sign.className="preview-sign";sign.style.fontFamily=state.font;sign.textContent=val("sender")?"With love, "+val("sender"):"With love,";target.append(title,to,body,sign);if(state.photos.length){const photos=document.createElement("div");photos.className="preview-photos";state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption;photos.appendChild(img)});target.appendChild(photos)}}
+$("openPreview").addEventListener("click",()=>{openFullPreview();$("previewOverlay").classList.add("show")});
+$("closePreview").addEventListener("click",()=>$("previewOverlay").classList.remove("show"));
+$("previewOverlay").addEventListener("click",e=>{if(e.target===$("previewOverlay"))$("previewOverlay").classList.remove("show")});
+try{const saved=JSON.parse(localStorage.getItem("littleKeepsakeDraft")||"null");if(saved){state.occasion=saved.occasion||state.occasion;state.emoji=saved.emoji||state.emoji;state.font=saved.font||state.font;["recipient","sender","greeting","message"].forEach(k=>{if(saved[k])$(k).value=saved[k]});state.sound=saved.sound||"none";state.photos=(saved.photos||[]).slice(0,3);renderPhotos();const card=document.querySelector('.occasion[data-occasion="'+CSS.escape(state.occasion)+'"]');if(card){document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));card.classList.add("selected")}const font=document.querySelector('.font-choice[data-font="'+CSS.escape(state.font)+'"]');if(font){document.querySelectorAll(".font-choice").forEach(x=>x.classList.remove("active"));font.classList.add("active")}const sound=document.querySelector('input[name="sound"][value="'+state.sound+'"]');if(sound)sound.checked=true}}catch(e){}
+updatePreview();
+})();
+</script>
+</body></html>
