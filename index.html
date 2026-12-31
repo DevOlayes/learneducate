@@ -334,6 +334,15 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .seal{left:78%;top:73%;width:50px}
 }
 
+
+
+/* Restore the envelope lid as a real, visible hinged flap.
+   Keep it above the front pocket while closed, then fold it backward
+   over the envelope opening before the letter rises. */
+.flap{z-index:10!important;opacity:1!important;pointer-events:none;transform-origin:top center;transform:rotateX(0deg);transform-style:preserve-3d;backface-visibility:visible;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity .22s ease 1s!important}
+.flap-front,.flap-back{backface-visibility:hidden}
+.scene.opening .flap{z-index:10!important;transform:rotateX(-180deg);opacity:0!important;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity .22s ease 1s!important}
+.scene.opened .flap,.scene.reading .flap{z-index:10!important;transform:rotateX(-180deg);opacity:0!important;pointer-events:none}
 </style>
 </head>
 <body>
