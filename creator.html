@@ -180,7 +180,8 @@ $("pSign").textContent=val("sender")?"With love, "+val("sender"):"With love,";
 $("pMessage").style.fontFamily=state.font;
 $("pSign").style.fontFamily=state.font;
 $("pPhotos").innerHTML="";
-state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption||"A memory";$("pPhotos").appendChild(img)});\n$("photoStatus").textContent=state.photos.length?state.photos.length+" of 3 added":"Not added";$("photoStatus").style.background=state.photos.length?"#e8f0e9":"#f4f0e9";$("photoStatus").style.color=state.photos.length?"#526b5c":"#817365";
+state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption||"A memory";$("pPhotos").appendChild(img)});
+$("photoStatus").textContent=state.photos.length?state.photos.length+" of 3 added":"Not added";$("photoStatus").style.background=state.photos.length?"#e8f0e9":"#f4f0e9";$("photoStatus").style.color=state.photos.length?"#526b5c":"#817365";
 $("count").textContent=message.length+" / 1800";
 try{localStorage.setItem("littleKeepsakeDraft",JSON.stringify({occasion:state.occasion,emoji:state.emoji,font:state.font,recipient:val("recipient"),sender:val("sender"),greeting:val("greeting"),message:val("message"),sound:state.sound,photos:state.photos.map(p=>({caption:p.caption,url:p.url}))}))}catch(e){$("count").textContent=message.length+" / 1800 · storage full"}
 }
