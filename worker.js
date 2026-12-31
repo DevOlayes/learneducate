@@ -4,7 +4,7 @@ const landing = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"ut
 export default {
  async fetch(request) {
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\\/+$/, "") || "/";
+  const path = url.pathname.replace(/\/+$/, "") || "/";
   let html = recipient;
   if (path === "/") html = landing;
   else if (path === "/create") html = creator;
