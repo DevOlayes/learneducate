@@ -237,6 +237,24 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 .footer-note{max-width:calc(100% - 32px);margin:28px auto 34px;padding:12px 16px;color:#4f351d;font:800 11px/1.5 "DM Sans",sans-serif;letter-spacing:.14em;text-align:center;text-shadow:0 1px 0 #f7d98d}
 @media(max-width:600px){.footer-note{font-size:10px;letter-spacing:.1em;margin-top:24px}.again{margin-top:42px;min-height:50px}}
 
+
+/* Physical letter-opening sequence: envelope first, paper second. */
+.envelope{perspective:1200px;transform-style:preserve-3d}
+.flap{z-index:9;backface-visibility:visible;transition:transform .85s cubic-bezier(.2,.72,.18,1),opacity .25s ease}
+.flap-front,.flap-back{backface-visibility:hidden}
+.letter{z-index:4;opacity:0;transform:translateY(43%);transition:transform 1.3s cubic-bezier(.18,.78,.18,1) .62s,opacity .22s ease .62s}
+.env-pocket{z-index:5}
+.cover-details{z-index:6;transition:opacity .22s ease}
+.scene.opening .flap{transform:rotateX(180deg);opacity:1}
+.scene.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}
+.scene.opening .cover-details{opacity:0}
+.scene.opening .letter{z-index:6;opacity:1;transform:translateY(-110%);transition:transform 1.3s cubic-bezier(.18,.78,.18,1) .62s,opacity .22s ease .62s}
+.scene.opened .flap{opacity:0}
+.scene.opened .cover-details{opacity:0}
+.scene.opened .letter{z-index:6;opacity:1;transform:translateY(-110%) scale(1.02);transition:transform .35s ease,opacity .35s ease}
+.scene.reading .letter{opacity:0;transform:translateY(-125%) scale(1.04)}
+.scene.opened .envelope{opacity:.28}
+
 </style>
 </head>
 <body>
@@ -285,8 +303,8 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 <script>
 const scene=document.getElementById('scene'),openBtn=document.getElementById('openBtn'),letterContent=document.getElementById('letterContent'),againBtn=document.getElementById('againBtn');
 let opened=false;
-function openLetter(){if(opened)return;opened=true;openBtn.disabled=true;scene.classList.add('opening');window.setTimeout(()=>{scene.classList.add('opened');letterContent.style.display='block';requestAnimationFrame(()=>{letterContent.style.transition='opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)';letterContent.style.opacity='1';letterContent.style.transform='translateY(0)';window.setTimeout(()=>letterContent.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),300)})},1900)}
-function resetLetter(){opened=false;scene.classList.remove('opening','opened');openBtn.disabled=false;letterContent.style.opacity='0';letterContent.style.transform='translateY(38px)';window.scrollTo({top:0,behavior:'smooth'});window.setTimeout(()=>{letterContent.style.display='none'},500)}
+function openLetter(){if(opened)return;opened=true;openBtn.disabled=true;scene.classList.add('opening');window.setTimeout(()=>{scene.classList.add('opened');letterContent.style.display='block';requestAnimationFrame(()=>{letterContent.style.transition='opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)';letterContent.style.opacity='1';letterContent.style.transform='translateY(0)';window.setTimeout(()=>scene.classList.add('reading'),450);window.setTimeout(()=>letterContent.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),300)})},2050)}
+function resetLetter(){opened=false;scene.classList.remove('opening','opened','reading');openBtn.disabled=false;letterContent.style.opacity='0';letterContent.style.transform='translateY(38px)';window.scrollTo({top:0,behavior:'smooth'});window.setTimeout(()=>{letterContent.style.display='none'},500)}
 openBtn.addEventListener('click',openLetter);againBtn.addEventListener('click',resetLetter);
 </script>
 </body></html>
