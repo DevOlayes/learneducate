@@ -255,6 +255,8 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 .scene.reading .letter{opacity:0;transform:translateY(-125%) scale(1.04)}
 .scene.opened .envelope{opacity:.28}
 
+/* Keep the paper behind the envelope pocket until it clears the top edge. */
+.scene.opening .letter,.scene.opened .letter{z-index:4}
 </style>
 </head>
 <body>
