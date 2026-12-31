@@ -183,6 +183,28 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .scene.opened .stage{height:300px}
 }
 
+
+/* Final composition: show more of the teddy above the envelope, then place it
+   behind the right edge of the reading letter after the envelope opens. */
+.bear{top:-4%;width:clamp(285px,43vw,370px);z-index:3}
+.envelope{top:68%;z-index:5}
+.scene.opening .bear{top:-4%;opacity:1;transform:translate(-50%,0) scale(1)}
+.scene.opened{min-height:245px;padding:10px 12px 0;overflow:visible}
+.scene.opened .stage{height:315px;overflow:visible}
+.scene.opened .bear{left:79%;top:2%;width:clamp(230px,34vw,310px);z-index:3;opacity:1;transform:translate(-50%,0) scale(1)}
+.scene.opened .envelope{opacity:0;transform:translate(-50%,12%) scale(.78);pointer-events:none}
+.scene.opened .stage-shadow{opacity:0}
+.scene.opened .open-btn,.scene.opened .instruction{opacity:0;pointer-events:none}
+.scene.opened + .letter-content{position:relative;z-index:4;width:min(690px,76%);margin:-185px auto 90px 4%;padding:clamp(36px,6vw,68px)}
+@media(max-width:600px){
+ .bear{top:-4%;width:clamp(250px,70vw,300px)}
+ .envelope{top:68%}
+ .scene.opened{min-height:215px;padding:8px 8px 0}
+ .scene.opened .stage{height:275px}
+ .scene.opened .bear{left:80%;top:0;width:clamp(205px,58vw,250px)}
+ .scene.opened + .letter-content{width:78%;margin:-155px auto 70px 3%;padding:36px 22px}
+}
+
 </style>
 </head>
 <body>
