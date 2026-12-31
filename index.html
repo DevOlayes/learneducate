@@ -166,6 +166,23 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 .scene.opening .bear,.scene.opened .bear{opacity:1;transform:translate(-50%,0) scale(1)}
 .scene.opened .bear{opacity:0;transform:translate(-50%,-12px) scale(.9)}
 @media(max-width:600px){.bear{top:1%;width:clamp(190px,54vw,235px)}}
+
+/* Composition fix: keep the teddy's face and red bow visible above the envelope. */
+.bear{top:-1%;width:clamp(255px,39vw,340px);z-index:3;opacity:1;transform:translate(-50%,0) scale(1)}
+.envelope{top:62%;z-index:5}
+.scene.opening .bear{opacity:1;transform:translate(-50%,0) scale(1)}
+.scene.opened{min-height:370px;padding:18px 18px 18px;overflow:visible}
+.scene.opened .stage{height:340px;overflow:visible}
+.scene.opened .envelope{opacity:0;transform:translate(-50%,12%) scale(.78);pointer-events:none}
+.scene.opened .bear{z-index:3;opacity:1;transform:translate(-50%,0) scale(1)}
+.scene.opened .stage-shadow{opacity:0}
+@media(max-width:600px){
+ .bear{top:-1%;width:clamp(225px,62vw,270px)}
+ .envelope{top:62%}
+ .scene.opened{min-height:315px;padding:10px 10px 14px}
+ .scene.opened .stage{height:300px}
+}
+
 </style>
 </head>
 <body>
