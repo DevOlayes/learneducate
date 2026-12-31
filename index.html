@@ -257,6 +257,14 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 
 /* Keep the paper behind the envelope pocket until it clears the top edge. */
 .scene.opening .letter,.scene.opened .letter{z-index:4}
+
+/* Final flap correction: hinge it away from the viewer, then clear it
+   before the paper starts to rise so no translucent triangle crosses the letter. */
+.flap{transform-origin:top center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .82s cubic-bezier(.2,.72,.18,1),opacity .2s ease}
+.flap-front,.flap-back{backface-visibility:hidden}
+.scene.opening .flap{transform:rotateX(-178deg);opacity:0;transition:transform .82s cubic-bezier(.2,.72,.18,1),opacity .18s ease .48s}
+.scene.opened .flap{opacity:0;transform:rotateX(-178deg);pointer-events:none}
+
 </style>
 </head>
 <body>
