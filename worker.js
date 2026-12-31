@@ -73,23 +73,62 @@ function renderPublishedLetter(letter) {
     body.theme-christmas .signature{color:#286044}
     body.theme-christmas .scene:after{content:"✦  ❄  ✦  ❄  ✦";display:grid;place-items:start center;padding-top:8vh;color:#fff9;font-size:clamp(20px,4vw,34px);letter-spacing:1.1em;pointer-events:none}
   `;
-  if(holiday==="new-year") holidayCss = `
-    body.theme-new-year{background:radial-gradient(ellipse at 50% 10%,#27365d 0,#101a35 55%,#080e20 100%);--paper:#fff5d9;--gold:#e5bd68}
-    body.theme-new-year .scene:before{border-color:#e8c97899}body.theme-new-year .scene:after{border-color:#e8c97855}
-    body.theme-new-year .kicker{color:#f2d990}
-    body.theme-new-year .bear{display:none}
-    body.theme-new-year .env-back{background:linear-gradient(145deg,#f7e7b7,#c99e4e)}
-    body.theme-new-year .env-pocket{background:linear-gradient(145deg,#24375f,#111d3b)}
-    body.theme-new-year .flap-front,body.theme-new-year .flap-back{background:linear-gradient(155deg,#fff0c6,#d9ad5a)}
-    body.theme-new-year .seal{background:radial-gradient(circle at 33% 26%,#f8df9c,#b88b36 55%,#76511c);color:#172344}
-    body.theme-new-year .stamp{background:linear-gradient(135deg,#f6e8bd,#d6b15d);border-color:#e7c66e;color:#26375e}
-    body.theme-new-year .cover-copy h1{color:#192849}body.theme-new-year .cover-copy p{color:#70511c}
-    body.theme-new-year .airmail{color:#20345c;border-color:#526b98}
-    body.theme-new-year .letter-content{background:linear-gradient(110deg,#fff8e5,#f1e2bc 52%,#fff8e5);border-color:#d4b66e}
-    body.theme-new-year .letter-content h2,body.theme-new-year .memory-section h3{color:#263b68}
-    body.theme-new-year .signature{color:#9b742b}
-    body.theme-new-year .scene:after{content:"✦  ✧  2027  ✧  ✦";display:grid;place-items:start center;padding-top:8vh;color:#f3d98f;font:700 clamp(18px,4vw,30px) Georgia;letter-spacing:.35em;pointer-events:none}
-  `;
+  if(holiday==="new-year") {
+    page=page.replace('<div class="kicker">A little something, made just for you</div>','<div class="kicker">A new year, made just for you</div>');
+    page=page.replace('<div class="letter-heading">A little note for you</div>','<div class="letter-heading">A new year, a note for you</div>');
+    page=page.replace('<div class="airmail">SPECIAL DELIVERY · PAR AVION</div>','<div class="airmail">MIDNIGHT EDITION · 2027</div>');
+    page=page.replace('<div class="stamp"><b>🧸</b><small>POSTE · 01</small></div>','<div class="stamp"><b>2027</b><small>NEW YEAR</small></div>');
+    page=page.replace('<div class="postmark">WITH<br>LOVE<br>♥</div>','<div class="postmark">A NEW<br>CHAPTER<br>✦</div>');
+    page=page.replace('<div class="cover-copy"><h1>A letter for you</h1><p>some words are worth keeping</p></div>','<div class="cover-copy"><h1>Happy New Year</h1><p>NEW DREAMS · NEW BEGINNINGS</p><strong class="year-mark">2027</strong></div>');
+    page=page.replace('<div class="address">SEALED WITH LOVE · OPEN WHEN YOU\'RE READY</div>','<div class="address">A LITTLE WISH FOR THE YEAR AHEAD</div>');
+    page=page.replace('<div class="seal" id="seal"><span>♥</span></div>','<div class="seal" id="seal"><span>✦</span></div>');
+    page=page.replace('<button class="open-btn" id="openBtn">Open your letter&nbsp; ♥</button>','<button class="open-btn" id="openBtn">Open your New Year letter&nbsp; ✦</button>');
+    holidayCss = `
+      body.theme-new-year{background:radial-gradient(ellipse at 50% 0%,#253c70 0,#111d3b 48%,#080f22 100%);--paper:#fff7e4;--gold:#e7c36e;--wine:#172b53;color:#f9edcf}
+      body.theme-new-year .scene{background:radial-gradient(ellipse at 50% 12%,#243b6b99,transparent 58%)}
+      body.theme-new-year .scene:before{width:min(92vw,850px);border:1px solid #e6c36b55;box-shadow:0 0 70px #e5b95718}
+      body.theme-new-year .scene:after{width:min(76vw,700px);border:1px dashed #e6c36b44;opacity:.9}
+      body.theme-new-year .stage:before{content:"";position:absolute;inset:-8% -5%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 13% 23%,#f7d77c 0 1px,transparent 2px),radial-gradient(circle at 17% 19%,#f7d77c 0 2px,transparent 3px),radial-gradient(circle at 83% 16%,#77a9ff 0 2px,transparent 3px),radial-gradient(circle at 78% 22%,#f7d77c 0 1px,transparent 2px),radial-gradient(circle at 50% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 13% 23%,transparent 0 35px,#e7bd65aa 36px 37px,transparent 39px),radial-gradient(circle at 83% 16%,transparent 0 28px,#8bb5ff99 29px 30px,transparent 32px);filter:drop-shadow(0 0 12px #e6bd65)}
+      body.theme-new-year .kicker{color:#f2d990}
+      body.theme-new-year .bear{display:none}
+      body.theme-new-year .env-back{background:linear-gradient(145deg,#203966,#0d1935);box-shadow:inset 0 0 0 2px #d9b65d,inset 0 0 0 8px #15284d,inset 0 0 0 9px #d9b65d}
+      body.theme-new-year .env-back:before{opacity:.22;background:repeating-linear-gradient(135deg,#d9b65d 0 3px,transparent 3px 12px)}
+      body.theme-new-year .env-back:after{inset:18px;border:1px solid #e7ca7a88}
+      body.theme-new-year .env-lining{background:linear-gradient(135deg,#e8c875,#b88938);opacity:.9}
+      body.theme-new-year .env-pocket{background:linear-gradient(145deg,#203966,#101d3d);border-top:1px solid #e6c36b}
+      body.theme-new-year .env-pocket:after{background:linear-gradient(145deg,#ffffff12,transparent 60%)}
+      body.theme-new-year .flap-front,body.theme-new-year .flap-back{background:linear-gradient(155deg,#263f70,#101d3d);border-bottom:1px solid #e6c36b}
+      body.theme-new-year .flap-front:after{background:linear-gradient(120deg,#ffffff18,transparent 50%,#d6b35b22)}
+      body.theme-new-year .letter{background:linear-gradient(105deg,#fff9e9,#f3e4c2 50%,#fff9e9);border:1px solid #d6b45f}
+      body.theme-new-year .letter:before{border-color:#b18a3d80}
+      body.theme-new-year .letter-heading{color:#263b68}
+      body.theme-new-year .letter-preview{color:#735c35}
+      body.theme-new-year .seal{background:radial-gradient(circle at 33% 26%,#fff0b5,#c99b42 55%,#805a20);color:#172344;border-color:#f4d98c}
+      body.theme-new-year .seal span{text-shadow:0 1px 2px #fff6}
+      body.theme-new-year .stamp{background:linear-gradient(135deg,#f6e8bd,#d6b15d);border:2px solid #f0d68e;color:#26375e}
+      body.theme-new-year .stamp b{font:700 22px Georgia}
+      body.theme-new-year .cover-copy{top:34%;color:#f8e6b3}
+      body.theme-new-year .cover-copy h1{font:clamp(32px,6.5vw,61px) "Great Vibes",cursive;color:#ffe2a0;text-shadow:0 2px 14px #f1bd4c66}
+      body.theme-new-year .cover-copy p{color:#f5d88e;font:700 9px "DM Sans";letter-spacing:.22em}
+      body.theme-new-year .year-mark{display:block;margin:1px auto 0;color:#f6d77e;font:700 clamp(25px,5vw,43px) "Playfair Display",serif;letter-spacing:.16em;text-shadow:0 2px 12px #e5b64d66}
+      body.theme-new-year .airmail{color:#f4d98c;border:1px solid #d8b65d;background:#17294caa}
+      body.theme-new-year .postmark{color:#e8c875;border-color:#e8c875;outline-color:#e8c875}
+      body.theme-new-year .address{color:#e9d08f}
+      body.theme-new-year .open-btn{background:linear-gradient(145deg,#e8c875,#b88735);border-color:#fff0bd;color:#172344;box-shadow:0 8px 24px #03081788}
+      body.theme-new-year .open-btn:focus-visible{outline-color:#f6d77e}
+      body.theme-new-year .letter-content{background:linear-gradient(110deg,#fff9e9,#f3e4c2 52%,#fff9e9);border-color:#d4b66e;color:#433827}
+      body.theme-new-year .letter-content:before,body.theme-new-year .letter-content:after{border-color:#b9974d55}
+      body.theme-new-year .letter-date{color:#8a713e}
+      body.theme-new-year .letter-content h2,body.theme-new-year .memory-section h3{color:#263b68}
+      body.theme-new-year .letter-content p{color:#514634}
+      body.theme-new-year .signature{color:#9b742b}
+      body.theme-new-year .memory{border:1px solid #d7bd7c}
+      body.theme-new-year .memory-caption{color:#6c5b3b}
+      body.theme-new-year .footer-note{color:#e6d39e}
+      body.theme-new-year .create-invitation{border-color:#d4b66e}
+      @media(max-width:600px){body.theme-new-year .cover-copy{top:34%}body.theme-new-year .cover-copy h1{font-size:clamp(29px,8vw,42px)}body.theme-new-year .cover-copy p{font-size:7px;letter-spacing:.13em}body.theme-new-year .year-mark{font-size:25px}body.theme-new-year .stamp{width:54px;height:64px}body.theme-new-year .stamp b{font-size:17px}}
+    `;
+  }
   page=page.replace('</style>',holidayCss+' .published-message{font-size:clamp(22px,4.5vw,30px);line-height:1.6;color:#55453a}.memory-photo img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;border-radius:5px} </style>');
   return page;
 }
