@@ -15,7 +15,7 @@ async function publishLetter(request, env) {
   }
   if (totalPhotoBytes > 720000) return Response.json({error:"Your photos are a little too large to publish together. Please use smaller images or remove one photo, then try again."},{status:413});
   const id = crypto.randomUUID();
-  const slug = crypto.randomUUID().replace(/-/g,"").slice(0,12);
+  const slug = crypto.randomUUID().replace(/-/g,"");
   const occasion = String(data.occasion || "Just because").slice(0,80);
   const recipient = String(data.recipient_name || "").slice(0,120);
   const sender = String(data.sender_name || "").slice(0,120);
