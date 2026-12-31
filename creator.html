@@ -16,6 +16,50 @@
 .topbar .brand{font-family:"Playfair Display",Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.045em;color:#49332e;line-height:1}
 .topbar .brandmark{display:none}
 @media(max-width:600px){.topbar .brand{font-size:25px;letter-spacing:.04em}}
+
+/* Clear, guided personalisation layout */
+.step-page[data-page="3"] .panel-head{margin-bottom:26px}
+.touch-section{padding:22px 0;border-top:1px solid #eee5d9}
+.touch-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
+.touch-number{width:38px;height:38px;flex:none;border-radius:12px;background:#f2e8d9;color:#87413f;display:grid;place-items:center;font:700 13px "DM Sans";letter-spacing:.04em}
+.touch-heading>div{flex:1;min-width:0}
+.touch-heading h3{font:600 19px "Playfair Display",serif;margin:1px 0 5px;color:#3e332e}
+.touch-heading p{font-size:12px;line-height:1.65;color:#796d62;margin:0;max-width:560px}
+.section-status{flex:none;border-radius:20px;padding:6px 9px;background:#f4f0e9;color:#817365;font-size:10px;font-weight:700}
+.memory-section{margin-top:2px}
+.memory-upload{min-height:164px;padding:22px 18px;background:linear-gradient(135deg,#fffaf2,#f7eee0);border:2px dashed #c7ad88;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.memory-upload:hover,.memory-upload:focus-within{border-color:#8e4140;background:#fff8f2}
+.upload-icon-large{width:48px;height:48px;border-radius:15px;background:#eee0cc;color:#815147;display:grid;place-items:center;font-size:27px}
+.memory-upload strong{font-size:15px;color:#45372f}
+.memory-upload small{font-size:12px;color:#776a5e;line-height:1.5}
+.upload-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:5px;padding:10px 17px;border-radius:24px;background:#8e4140;color:#fff;font-size:12px;font-weight:700}
+.upload-footnote{font-size:11px;color:#796d62;line-height:1.55;margin-top:12px}
+.photo-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.photo-item{padding:7px;border-radius:12px}
+.photo-item img{height:115px}
+.photo-item input{font-size:12px;padding:9px 3px 4px}
+.remove-photo{width:27px;height:27px;font-size:17px}
+.next-step-note{display:flex;flex-direction:column;gap:4px;margin-top:23px;padding:15px 16px;border-radius:12px;background:#f6f0e7;border:1px solid #e9ddcb}
+.next-step-note strong{font-size:12px;color:#493b32}
+.next-step-note span{font-size:11px;line-height:1.5;color:#796d62}
+.step-page[data-page="3"] .actions{margin-top:18px}
+.step-page[data-page="3"] .actions>div{justify-content:flex-end}
+@media(max-width:540px){
+ .touch-section{padding:19px 0}
+ .touch-heading{gap:10px;flex-wrap:wrap}
+ .touch-number{width:34px;height:34px;border-radius:10px}
+ .touch-heading>div{width:calc(100% - 48px)}
+ .touch-heading h3{font-size:18px}
+ .section-status{margin:0 0 0 44px}
+ .memory-upload{min-height:170px;padding:20px 12px}
+ .memory-upload strong{font-size:14px}
+ .memory-upload small{text-align:center;font-size:11px}
+ .photo-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo-item img{height:110px}
+ .step-page[data-page="3"] .actions{position:sticky;bottom:0;margin-left:-16px;margin-right:-16px;padding:12px 16px 5px;box-shadow:0 -8px 18px #fffdfa}
+ .step-page[data-page="3"] .actions>div{flex:1}
+ .step-page[data-page="3"] .actions .btn{padding:12px 15px}
+}
 </style>
 </head>
 <body>
@@ -60,23 +104,31 @@
 </div>
 <div class="step-page hidden" data-page="3">
 <div class="panel-head"><h2>Add your personal touches.</h2><p>These extras are optional. Your letter is already special without them.</p></div>
-<div class="field"><label>Choose your writing style</label><div class="font-grid">
+<section class="touch-section" id="writingStyle" aria-labelledby="writingStyleTitle">
+<div class="touch-heading"><span class="touch-number">01</span><div><h3 id="writingStyleTitle">Choose your writing style</h3><p>Pick the look that feels right for your message. You can change it any time.</p></div><span class="section-status" id="fontStatus">Selected</span></div>
+<div class="font-grid">
 <button class="font-choice active" data-font="Caveat"><b style="font-family:Caveat">Handwritten</b><span>Warm & personal</span></button>
 <button class="font-choice" data-font="Great Vibes"><b style="font-family:'Great Vibes'">Elegant script</b><span>Soft & romantic</span></button>
 <button class="font-choice" data-font="Playfair Display"><b style="font-family:'Playfair Display'">Classic</b><span>Timeless & refined</span></button>
 <button class="font-choice" data-font="Quicksand"><b style="font-family:Quicksand">Modern</b><span>Clean & friendly</span></button>
-</div></div>
-<div class="field"><label>Share a few photographs <span class="hint">Optional · up to 3 in this preview</span></label>
-<label class="uploadbox" for="photoInput"><span class="uploadicon">▧</span><strong>Add your favourite memories</strong><small>Choose photos from your phone or computer</small></label><input class="hidden" id="photoInput" type="file" accept="image/*" multiple><div class="photo-list" id="photoList"></div>
-</div>
-<div class="field"><label>Background music <span class="hint">Optional</span></label>
+</div></section>
+<section class="touch-section memory-section" id="memoryUpload" aria-labelledby="memoryTitle">
+<div class="touch-heading"><span class="touch-number">02</span><div><h3 id="memoryTitle">Add your photos and memories</h3><p>Bring the letter to life with up to 3 photographs. Your recipient will see them with your message, like a small memory album. This is optional — you can continue without photos.</p></div><span class="section-status" id="photoStatus">Not added</span></div>
+<label class="uploadbox memory-upload" for="photoInput"><span class="upload-icon-large" aria-hidden="true">▧</span><strong>Choose photos from your device</strong><small>Tap here to select pictures from your phone or computer.</small><span class="upload-cta">Select photos</span></label>
+<input class="hidden" id="photoInput" type="file" accept="image/*" multiple>
+<div class="photo-list" id="photoList" aria-live="polite"></div>
+<div class="upload-footnote">You can add up to 3 photos. After selecting them, check the thumbnails below and add a short caption if you wish.</div>
+</section>
+<section class="touch-section" id="backgroundMusic" aria-labelledby="musicTitle">
+<div class="touch-heading"><span class="touch-number">03</span><div><h3 id="musicTitle">Choose background music</h3><p>Select a gentle soundtrack, or leave the letter silent. Music is optional.</p></div><span class="section-status">Optional</span></div>
 <div class="sound-list">
 <label class="sound-option"><input type="radio" name="sound" value="none" checked><span>No music</span><small>Silent letter</small></label>
 <label class="sound-option"><input type="radio" name="sound" value="soft-piano"><span>Soft piano</span><small>Gentle & calm</small></label>
 <label class="sound-option"><input type="radio" name="sound" value="warm-acoustic"><span>Warm acoustic</span><small>Bright & tender</small></label>
 <label class="sound-option"><input type="radio" name="sound" value="celebration"><span>Celebration</span><small>Joyful & uplifting</small></label>
 </div><p class="sound-note">Music choices are being prepared. In the finished experience, recipients will be able to start, pause, or mute the soundtrack. Music will never start unexpectedly.</p>
-</div>
+</section>
+<div class="next-step-note"><strong>You're nearly there.</strong><span>Review your letter before publishing it. You can always go back and make changes.</span></div>
 <div class="actions"><button class="btn secondary back">← Back</button><span class="save-state">Everything here is optional.</span><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" type="button" id="previewAction">Preview</button><button class="btn primary" type="button" id="publishAction">Publish</button></div></div>
 </div>
 </section>
@@ -120,9 +172,9 @@ $("pSign").textContent=val("sender")?"With love, "+val("sender"):"With love,";
 $("pMessage").style.fontFamily=state.font;
 $("pSign").style.fontFamily=state.font;
 $("pPhotos").innerHTML="";
-state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption||"A memory";$("pPhotos").appendChild(img)});
+state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption||"A memory";$("pPhotos").appendChild(img)});\n$("photoStatus").textContent=state.photos.length?state.photos.length+" of 3 added":"Not added";$("photoStatus").style.background=state.photos.length?"#e8f0e9":"#f4f0e9";$("photoStatus").style.color=state.photos.length?"#526b5c":"#817365";
 $("count").textContent=message.length+" / 1800";
-try{localStorage.setItem("lexoraDraft",JSON.stringify({occasion:state.occasion,emoji:state.emoji,font:state.font,recipient:val("recipient"),sender:val("sender"),greeting:val("greeting"),message:val("message"),sound:state.sound,photos:state.photos.map(p=>({caption:p.caption,url:p.url}))}))}catch(e){$("count").textContent=message.length+" / 1800 · storage full"}
+try{localStorage.setItem("littleKeepsakeDraft",JSON.stringify({occasion:state.occasion,emoji:state.emoji,font:state.font,recipient:val("recipient"),sender:val("sender"),greeting:val("greeting"),message:val("message"),sound:state.sound,photos:state.photos.map(p=>({caption:p.caption,url:p.url}))}))}catch(e){$("count").textContent=message.length+" / 1800 · storage full"}
 }
 function showStep(n){state.step=n;document.querySelectorAll(".step-page").forEach(p=>p.classList.toggle("hidden",Number(p.dataset.page)!==n));document.querySelectorAll("[data-stepdot]").forEach(d=>{const k=Number(d.dataset.stepdot);d.classList.toggle("active",k===n);d.classList.toggle("done",k<n);d.querySelector(".num").textContent=k<n?"✓":String(k)});window.scrollTo({top:0,behavior:"smooth"});updatePreview()}
 document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.occasion=b.dataset.occasion;state.emoji=b.dataset.emoji;const t=templates[state.occasion];$("greeting").value=t.greeting;$("message").value=t.message;updatePreview()}));
@@ -132,8 +184,8 @@ document.querySelectorAll(".back").forEach(b=>b.addEventListener("click",()=>sho
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const base=templates[state.occasion].message;const first=base.split(/[.!?]/).filter(Boolean)[0];$("message").value=b.dataset.copy==="starter"?base:b.dataset.copy==="short"?(first?first.trim()+".":"Sending you warm wishes today."):(base?base+" Please always remember how much you mean to me.":"You are appreciated more than words can say. Please always remember how much you mean to me.");updatePreview()}));
 document.querySelectorAll(".font-choice").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".font-choice").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.font=b.dataset.font;updatePreview()}));
 document.querySelectorAll('input[name="sound"]').forEach(b=>b.addEventListener("change",()=>{state.sound=b.value;updatePreview()}));
-$("photoInput").addEventListener("change",e=>{const files=Array.from(e.target.files||[]).slice(0,3-state.photos.length);files.forEach(file=>{if(!file.type.startsWith("image/"))return;const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{const scale=Math.min(1,1000/Math.max(image.width,image.height));const canvas=document.createElement("canvas");canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);state.photos.push({url:canvas.toDataURL("image/jpeg",.72),caption:file.name});renderPhotos();updatePreview()};image.src=reader.result};reader.readAsDataURL(file)});e.target.value=""});
-function renderPhotos(){$("photoList").innerHTML="";state.photos.forEach((p,i)=>{const wrap=document.createElement("div");wrap.className="photo-item";const img=document.createElement("img");img.src=p.url;const input=document.createElement("input");input.value=p.caption;input.placeholder="Add a caption";input.addEventListener("input",()=>{state.photos[i].caption=input.value;updatePreview()});const remove=document.createElement("button");remove.className="remove-photo";remove.type="button";remove.textContent="×";remove.addEventListener("click",()=>{state.photos.splice(i,1);renderPhotos();updatePreview()});wrap.append(img,input,remove);$("photoList").appendChild(wrap)})}
+$("photoInput").addEventListener("change",e=>{const files=Array.from(e.target.files||[]).slice(0,3-state.photos.length);if(!files.length&&state.photos.length>=3){alert("You can add up to 3 photos. Remove one first if you want to replace it.");}files.forEach(file=>{if(!file.type.startsWith("image/"))return;const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{const scale=Math.min(1,1000/Math.max(image.width,image.height));const canvas=document.createElement("canvas");canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);state.photos.push({url:canvas.toDataURL("image/jpeg",.72),caption:file.name});renderPhotos();updatePreview()};image.src=reader.result};reader.readAsDataURL(file)});e.target.value=""});
+function renderPhotos(){$("photoList").innerHTML="";$("photoStatus").textContent=state.photos.length?state.photos.length+" of 3 added":"Not added";state.photos.forEach((p,i)=>{const wrap=document.createElement("div");wrap.className="photo-item";const img=document.createElement("img");img.src=p.url;const input=document.createElement("input");input.value=p.caption;input.placeholder="Add a caption";input.addEventListener("input",()=>{state.photos[i].caption=input.value;updatePreview()});const remove=document.createElement("button");remove.className="remove-photo";remove.type="button";remove.textContent="×";remove.addEventListener("click",()=>{state.photos.splice(i,1);renderPhotos();updatePreview()});wrap.append(img,input,remove);$("photoList").appendChild(wrap)})}
 function openFullPreview(){const target=$("fullPreview");target.innerHTML="";const title=document.createElement("h3");title.textContent=val("greeting")||"A letter for you";const to=document.createElement("p");to.style.textAlign="center";to.style.color="#8a765f";to.textContent=val("recipient")?"For "+val("recipient"):"For someone special";const body=document.createElement("div");body.className="preview-message";body.style.fontFamily=state.font;body.textContent=val("message")||"Your message will appear here.";const sign=document.createElement("div");sign.className="preview-sign";sign.style.fontFamily=state.font;sign.textContent=val("sender")?"With love, "+val("sender"):"With love,";target.append(title,to,body,sign);if(state.photos.length){const photos=document.createElement("div");photos.className="preview-photos";state.photos.forEach(p=>{const img=document.createElement("img");img.src=p.url;img.alt=p.caption;photos.appendChild(img)});target.appendChild(photos)}}
 $("previewAction").addEventListener("click",()=>{openFullPreview();$("previewOverlay").classList.add("show")});
 $("publishAction").addEventListener("click",()=>{alert("Your Lexora publishing link will be available once secure online saving is connected. Your draft is safe in this browser for now.");});
