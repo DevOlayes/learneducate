@@ -367,6 +367,17 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .letter-content .letter-date,.letter-content h2,.letter-content .letter-inner>p,.letter-content .signature,.memory-section h3,.memory-intro,.memory,.memory-caption{opacity:1!important;transform:none!important;transition:none!important}
 }
 
+
+/* A quiet invitation for the person who has just received this keepsake. */
+.create-invitation{width:min(680px,calc(100% - 32px));margin:0 auto 54px;padding:30px 28px;text-align:center;background:linear-gradient(135deg,#fffaf0,#f0e4cf);border:1px solid #c9b38d;box-shadow:0 16px 38px #50361718;position:relative}
+.create-invitation:before{content:"";position:absolute;inset:8px;border:1px solid #b99a6b55;pointer-events:none}
+.create-invitation .invite-kicker{font:700 9px "DM Sans",sans-serif;letter-spacing:.2em;color:#8c5148;text-transform:uppercase;margin:0 0 10px}
+.create-invitation h2{font:600 clamp(28px,5vw,39px)/1.12 "Playfair Display",serif;color:#533d34;margin:0 0 10px}
+.create-invitation p{font:500 15px/1.7 "DM Sans",sans-serif;color:#68584b;max-width:490px;margin:0 auto 19px}
+.create-invitation a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:40px;background:#8d3c3c;color:#fff8ed;text-decoration:none;font:700 11px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 7px 16px #68332130}
+.create-invitation a:hover{background:#713333;transform:translateY(-2px)}
+@media(max-width:600px){.create-invitation{padding:27px 19px;margin-bottom:40px}.create-invitation p{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -413,6 +424,13 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 <button class="again" id="againBtn">Read it again ↗</button>
 </section>
 <div class="footer-note">MADE TO BE OPENED · MADE TO BE REMEMBERED</div>
+<section class="create-invitation" aria-labelledby="create-invitation-title">
+<p class="invite-kicker">A little idea to pass along</p>
+<h2 id="create-invitation-title">Someone came to mind, didn't they?</h2>
+<p>If this letter made your day feel a little warmer, you can create a keepsake of your own for someone who matters to you.</p>
+<a href="/create">Make a letter of your own <span aria-hidden="true">&nbsp;♡</span></a>
+</section>
+
 <script>
 const scene=document.getElementById('scene'),openBtn=document.getElementById('openBtn'),letterContent=document.getElementById('letterContent'),againBtn=document.getElementById('againBtn');
 let opened=false;
