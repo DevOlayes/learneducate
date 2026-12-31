@@ -1,32 +1,42 @@
 # Daymark — Daily Task Manager
 
-A polished, responsive frontend for a simple daily task management application. Built as an educational project.
+Educational daily task management application.
 
-## Phase 1: Frontend foundation
+## Phase 1 frontend
+The responsive dashboard is implemented in `public/`. This phase is frontend-only; task actions are visual placeholders until Phase 2.
 
-This phase establishes the visual interface only. Task creation, editing, deletion, filtering, API integration, and database persistence will be implemented in later phases.
+## Cloudflare Workers deployment (Wrangler)
 
-### Current interface
-- Responsive dashboard layout for desktop and mobile
-- Sidebar navigation and personal task-list styling
-- Daily task summary cards
-- Task list with status and priority presentation
-- Daily progress visualisation
-- Upcoming task preview
-- Mobile navigation drawer
+This project uses **Workers Static Assets** with Wrangler (not the deprecated Workers Sites format).
 
-### Run locally
-No build step or package installation is required for this frontend phase.
+- Wrangler config: `wrangler.jsonc`
+- Static asset directory: `./public`
+- Worker name: `daymark-task-manager`
+- Compatibility date: `2026-12-31`
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+### Local development
 
-For local development, you can also serve the folder with any static file server.
+```bash
+npm install
+npm run dev
+```
 
-### Project files
-- `index.html` — page structure and dashboard content
-- `styles.css` — visual design and responsive layouts
-- `app.js` — small interface enhancements (mobile navigation and current date)
+### Deploy
 
-## Next phase
-Implement task interactions and state management, then connect the backend and database in later phases.
+```bash
+npm install
+npm run deploy
+```
+
+For Cloudflare Workers Builds, use:
+- Install command: `npm install`
+- Build command: leave blank (plain HTML/CSS/JS; no compilation step)
+- Deploy command: `npx wrangler deploy`
+
+Cloudflare's Wrangler deployment reads `wrangler.jsonc` and uploads the contents of `public/` as Worker Static Assets. Do not configure this repository as a legacy Workers Sites project or use a Pages build output directory.
+
+## Files
+- `public/index.html` — dashboard markup
+- `public/styles.css` — responsive premium styling
+- `public/app.js` — small UI enhancements
+- Root-level copies of the frontend files are retained as the original Phase 1 source.
