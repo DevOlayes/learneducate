@@ -265,6 +265,21 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 .scene.opening .flap{transform:rotateX(-178deg);opacity:0;transition:transform .82s cubic-bezier(.2,.72,.18,1),opacity .18s ease .48s}
 .scene.opened .flap{opacity:0;transform:rotateX(-178deg);pointer-events:none}
 
+
+/* Restore the envelope's triangular flap and establish clear paper layering.
+   Closed: flap and airmail edging sit above the envelope body.
+   Opening: the paper rises above both; the flap folds back and then fades away. */
+.envelope:before{z-index:7}
+.flap{z-index:8;opacity:1;transform-origin:top center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .9s cubic-bezier(.2,.72,.18,1),opacity .22s ease .65s}
+.flap-front,.flap-back{backface-visibility:hidden}
+.letter{z-index:6}
+.env-pocket{z-index:9}
+.scene.opening .flap{z-index:8;transform:rotateX(-178deg);opacity:0;transition:transform .9s cubic-bezier(.2,.72,.18,1),opacity .2s ease .68s}
+.scene.opening .letter{z-index:12;opacity:1;transform:translateY(-110%);transition:transform 1.3s cubic-bezier(.18,.78,.18,1) .62s,opacity .22s ease .62s}
+.scene.opened .flap{z-index:8;opacity:0;transform:rotateX(-178deg);pointer-events:none}
+.scene.opened .letter{z-index:12}
+.scene.reading .letter{z-index:12}
+
 </style>
 </head>
 <body>
