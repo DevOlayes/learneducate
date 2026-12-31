@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee5d4"><meta name="description" content="A little keepsake, made just for you.">
+<meta name="theme-color" content="#d9aa50"><meta name="description" content="A little keepsake, made just for you.">
 <title>A Little Keepsake</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Allura&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f5ecd9;--paper2:#eadcc1;--ink:#45362e;--muted:#8a7561;--wine:#873b3c;--navy:#344c59;--gold:#b18a54;--shadow:0 28px 70px #3b2c1d30}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% 5%,#fffaf0 0,#eee5d4 46%,#d8c7aa 100%);overflow-x:hidden}
@@ -47,8 +47,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 .open-btn{position:absolute;z-index:12;bottom:-34px;left:50%;transform:translateX(-50%);border:1px solid #f5e5d0;border-radius:40px;padding:15px 27px;background:linear-gradient(145deg,#8c4544,#672f35);color:#fff5e8;font:600 11px "DM Sans";letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 20px #482a2940;cursor:pointer;transition:transform .25s,box-shadow .25s;white-space:nowrap}
 .open-btn:hover{transform:translate(-50%,-3px);box-shadow:0 12px 24px #482a294d}.open-btn:focus-visible,.again:focus-visible{outline:3px solid #b18a54;outline-offset:4px}
 .instruction{position:absolute;bottom:-75px;left:0;right:0;text-align:center;font:10px "DM Sans";letter-spacing:.22em;text-transform:uppercase;color:#927d65}
-.scene.opening .flap{transform:rotateX(180deg)}.scene.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}
-.scene.opening .letter{transform:translateY(-5%)}
+.scene.opening .flap{transform:none;opacity:0}.scene.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}
+.scene.opening .letter{transform:translateY(-4%)}
 .scene.opening .bear{opacity:1;transform:translate(-50%,-4px) scale(1)}
 .scene.opening .stage-shadow{width:94%;opacity:.8}
 .scene.opened .envelope{transform:translate(-50%,12%) scale(.78);opacity:.13}
@@ -69,11 +69,48 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 .footer-note{text-align:center;color:#9a856d;font:10px "DM Sans";letter-spacing:.18em;margin:0 0 34px}
 @media(max-width:600px){.scene{padding:66px 12px 92px}.stage{height:clamp(330px,100vw,410px);width:100%}.envelope{width:100%;aspect-ratio:1.3}.cover-details{inset:16% 12% 14%}.stamp{width:53px;height:64px;top:3%}.stamp b{font-size:23px}.postmark{width:57px;height:57px;font-size:7px;top:42%;right:-1%}.cover-copy{top:39%}.cover-copy p{font-size:10px}.airmail{font-size:7px;padding:5px 6px}.address{font-size:7px;letter-spacing:.17em}.seal{top:52%;width:59px}.bear{top:0;width:145px}.letter-content{width:calc(100% - 20px);padding:42px 26px;margin-top:-20px}.letter-content:before{inset:9px}.letter-content:after{inset:14px}.letter-content p{font-size:18px}.memory-section{margin-top:58px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Refined visual pass: stronger typography, warmer postal palette, and a paper-first reveal. */
+:root{--ink:#382d27;--paper:#fff9eb;--paper2:#f2e6cb;--gold:#d9aa50;--wine:#8d3c3c;--shadow:0 30px 75px #50361738}
+body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542 100%);font-family:"DM Sans",sans-serif}
+.scene:before,.scene:after{border-color:#fff1d044}
+.kicker{color:#674c2d;font-weight:700}
+.stage{height:clamp(390px,64vw,540px)}
+.envelope{top:53%;width:min(100%,700px);aspect-ratio:1.64;filter:drop-shadow(0 24px 20px #533a1e35)}
+.env-back{background:linear-gradient(145deg,#fffdf4,#f0e3c9 58%,#e7d6b6)}
+.env-back:before{background:repeating-linear-gradient(135deg,#426777 0 5px,#f7ecd8 5px 10px,#a64a46 10px 15px,#f7ecd8 15px 20px);mask:linear-gradient(#000 0 0) top/100% 10px no-repeat,linear-gradient(#000 0 0) bottom/100% 10px no-repeat,linear-gradient(#000 0 0) left/10px 100% no-repeat,linear-gradient(#000 0 0) right/10px 100% no-repeat}
+.letter{top:7%;height:88%;background:linear-gradient(105deg,#fffdf3,#f5ebd6 50%,#fffaf0);box-shadow:0 5px 16px #4d382022,inset 0 0 0 1px #c9b58e;transform:translateY(49%);transition:transform 1.9s cubic-bezier(.16,.72,.16,1)}
+.letter-heading{font:700 clamp(24px,4vw,39px)/1.2 "Playfair Display",serif;color:#68453b}
+.flap{opacity:0;pointer-events:none}
+.seal{display:none}
+.cover-details{inset:13% 12% 13%}
+.airmail{font:800 8px "DM Sans";letter-spacing:.2em;color:#3e6170;border-color:#527080}
+.stamp{width:74px;height:84px;background:linear-gradient(145deg,#f2d9b1,#d8b889);border-color:#a65348}
+.stamp b{font-size:30px}
+.postmark{top:40%;width:78px;height:78px;color:#984a42;border-color:#a45148}
+.cover-copy{top:37%;color:#4e3930}
+.cover-copy h1{font:700 clamp(35px,7.5vw,70px)/1.1 "Playfair Display",serif;letter-spacing:-.04em}
+.cover-copy p{font:600 12px "DM Sans";letter-spacing:.12em;color:#80644b}
+.address{font:700 8px "DM Sans";letter-spacing:.25em;color:#8a7356}
+.open-btn{background:#a9443f;border:0;color:#fff9ed;font:800 11px "DM Sans";letter-spacing:.14em;box-shadow:0 8px 20px #68332155}
+.open-btn:hover{background:#893a37}
+.instruction{font:600 10px "DM Sans";letter-spacing:.1em;color:#674c2d;text-transform:none}
+.scene.opening .flap{transform:none;opacity:0}
+.scene.opening .letter{transform:translateY(-4%)}
+.scene.opening .seal{opacity:0}
+.letter-content{background:linear-gradient(110deg,#fffaf0,#f4e9d3 52%,#fffaf0);border-color:#b99e6f;box-shadow:var(--shadow)}
+.letter-content h2{font:700 clamp(34px,6vw,52px)/1.2 "Playfair Display",serif;color:#70473d}
+.letter-content p{font:500 clamp(17px,2.1vw,20px)/1.9 "Quicksand",sans-serif;color:#493b32}
+.signature{font:42px "Allura",cursive}
+.memory-section h3{font:700 clamp(30px,5vw,42px) "Playfair Display",serif}
+.memory-intro,.memory-caption{font-family:"Quicksand",sans-serif;font-weight:600}
+.again{font:800 10px "DM Sans"}
+@media(max-width:600px){.envelope{top:50%;aspect-ratio:1.34}.cover-details{inset:17% 11% 14%}.stamp{width:53px;height:63px}.postmark{width:56px;height:56px;font-size:7px;top:42%;right:-2%}.cover-copy{top:39%}.cover-copy p{font-size:9px}.airmail{font-size:6px;padding:5px}.address{font-size:6px;letter-spacing:.16em}.letter-content{width:calc(100% - 18px);padding:44px 27px}.letter-content p{font-size:17px;line-height:1.85}}
 </style>
 </head>
 <body>
-<section class="scene" id="scene" aria-label="A sealed letter waiting to be opened">
-<div class="kicker">A keepsake, made with care</div>
+<section class="scene" id="scene" aria-label="A personalised letter waiting to be opened">
+<div class="kicker">A little something, made just for you</div>
 <div class="stage" id="stage">
 <div class="stage-shadow"></div>
 <!-- Independent teddy layer: behind the paper, never printed on the letter. -->
@@ -99,26 +136,26 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 <div class="airmail">SPECIAL DELIVERY · PAR AVION</div>
 <div class="stamp"><b>✿</b><small>POSTE · 01</small></div>
 <div class="postmark">WITH<br>LOVE<br>♥</div>
-<div class="cover-copy"><h1>A letter for you</h1><p>something thoughtful, just because</p></div>
+<div class="cover-copy"><h1>A letter for you</h1><p>some words are worth keeping</p></div>
 <div class="address">SEALED WITH LOVE · OPEN WHEN YOU'RE READY</div>
 </div>
 <div class="env-pocket"></div>
 <div class="seal" id="seal"><span>♥</span></div>
 </div>
-<button class="open-btn" id="openBtn">Break the seal &nbsp; ✦</button>
-<div class="instruction">A little surprise is waiting inside</div>
+<button class="open-btn" id="openBtn">Open your letter&nbsp; ♥</button>
+<div class="instruction">Turn your sound up. There’s music. (Coming soon)</div>
 </div>
 </section>
 <article class="letter-content" id="letterContent">
 <div class="letter-inner">
-<div class="letter-date">A note from the heart · 31 December 2026</div>
+<div class="letter-date">A note from the heart · made just for you</div>
 <h2>My dear friend,</h2>
 <p>Some words deserve a little more than a message on a screen. They deserve a quiet moment, a beautiful page, and the time it takes to read them slowly.</p>
 <p>I made this little letter to remind you that you are appreciated more than you probably realise. Thank you for the laughter, the memories, the kindness, and all the small moments that somehow become the big ones.</p>
 <p>Wherever life takes us next, I hope you never forget how much light you bring into the lives around you. This is just a small note, but every word comes with a whole lot of warmth.</p>
 <div class="signature">With all my heart ♥</div>
 <section class="memory-section">
-<h3>little moments, kept forever</h3><div class="memory-intro">A few pages from a story worth keeping.</div>
+<h3>Our little moments</h3><div class="memory-intro">A few pages from a story worth keeping.</div>
 <div class="memory"><div class="memory-photo">Your favourite photograph</div><div class="memory-caption">The days that made us smile.</div></div>
 <div class="memory"><div class="memory-photo">Another beautiful memory</div><div class="memory-caption">Ordinary moments, extraordinary memories.</div></div>
 <div class="memory"><div class="memory-photo">A moment to remember</div><div class="memory-caption">A little piece of our story.</div></div>
