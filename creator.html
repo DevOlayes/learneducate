@@ -277,7 +277,6 @@ const memories=document.createElement("section");memories.className="theme-live-
 function openThemePreview(themeId){$("themeExperienceTitle").textContent="Classic theme preview";renderThemeExperience(themeId);$("previewOverlay").classList.add("show");}
 
 document.querySelectorAll("[data-theme-preview]").forEach(button=>button.addEventListener("click",()=>openThemePreview(button.dataset.themePreview)));
-$("selectThemeFromPreview").addEventListener("click",()=>{selectTheme("classic-front");$("previewOverlay").classList.remove("show");});
 $("closeThemePreview").addEventListener("click",()=>$("previewOverlay").classList.remove("show"));
 $("closePreview").addEventListener("click",()=>$("previewOverlay").classList.remove("show"));
 
