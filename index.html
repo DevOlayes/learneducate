@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#d9aa50"><meta name="description" content="A little keepsake, made just for you.">
 <title>A Little Keepsake</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Allura&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f5ecd9;--paper2:#eadcc1;--ink:#45362e;--muted:#8a7561;--wine:#873b3c;--navy:#344c59;--gold:#b18a54;--shadow:0 28px 70px #3b2c1d30}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% 5%,#fffaf0 0,#eee5d4 46%,#d8c7aa 100%);overflow-x:hidden}
@@ -128,6 +128,39 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .scene.opened{min-height:220px;padding:12px 10px}
  .scene.opened .stage{height:130px}
 }
+
+/* Handwritten stationery and teddy composition */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+.bear{opacity:1;top:3%;width:clamp(170px,29vw,235px);transform:translate(-50%,0) scale(1);z-index:3}
+.scene.opening .bear,.scene.opened .bear{opacity:1;transform:translate(-50%,0) scale(1)}
+.letter{background:linear-gradient(105deg,#fffaf0 0%,#f5e9d2 48%,#fffaf0 100%);border:1px solid #c5ad83}
+.letter-heading{font:600 clamp(25px,4.5vw,40px)/1.05 "Caveat",cursive;letter-spacing:.01em;color:#68443b}
+.letter-preview{position:absolute;top:36%;left:13%;right:13%;text-align:left;font:500 clamp(15px,2.5vw,22px)/1.25 "Caveat",cursive;color:#60473c;transform:rotate(-1deg);z-index:2}
+.letter-flourish{position:absolute;right:16%;bottom:10%;font:28px "Caveat",cursive;color:#a65b51;transform:rotate(-12deg)}
+.letter:after{display:none}
+.bear-paw{position:absolute;z-index:8;top:36%;width:clamp(42px,7vw,68px);height:clamp(34px,5.5vw,52px);border-radius:48% 52% 46% 54%;background:radial-gradient(ellipse at 34% 25%,#f3d4ac 0,#d5a574 55%,#9a6846 100%);box-shadow:inset 0 3px 7px #fff6,0 5px 9px #4b2d1e35;opacity:0;transition:opacity .65s ease,transform .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 2px 2px #5b382c25)}
+.paw-left{left:27%;transform:translateY(13px) rotate(-9deg)}
+.paw-right{right:27%;transform:translateY(13px) rotate(9deg)}
+.scene.opening .bear-paw,.scene.opened .bear-paw{opacity:1;transform:translateY(0) rotate(0)}
+.stamp b{font-size:25px;line-height:1}
+.letter-content{background-color:#fff9ed;background-image:radial-gradient(#9f82521a .65px,transparent .65px);background-size:7px 7px}
+.letter-content:before{border:1px solid #b99a6a70}
+.letter-date{font:500 18px "Caveat",cursive;letter-spacing:.08em;text-transform:none;color:#9b765d}
+.letter-content h2{font:600 clamp(46px,7vw,66px)/1.05 "Caveat",cursive;color:#70443c;letter-spacing:.01em}
+.letter-content p{font:500 clamp(23px,3vw,29px)/1.48 "Caveat",cursive;color:#49372f;letter-spacing:.005em;margin:0 0 22px}
+.signature{font:600 42px "Caveat",cursive;color:#874b46}
+.memory-section h3{font:600 42px "Caveat",cursive}
+.memory-intro,.memory-caption{font:500 21px "Caveat",cursive}
+@media(max-width:600px){
+ .bear{top:2%;width:clamp(155px,43vw,190px)}
+ .bear-paw{top:35%;width:44px;height:34px}
+ .paw-left{left:24%}.paw-right{right:24%}
+ .letter-preview{font-size:16px;top:37%}
+ .letter-content p{font-size:23px;line-height:1.48}
+ .letter-content h2{font-size:48px}
+ .letter-date{font-size:17px}
+}
+
 </style>
 </head>
 <body>
@@ -152,11 +185,11 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 </svg>
 <div class="envelope" id="envelope">
 <div class="env-back"></div><div class="env-lining"></div>
-<div class="letter" id="letter"><div class="letter-heading">A little note for you</div></div>
+<div class="letter" id="letter"><div class="letter-heading">A little note for you</div><div class="letter-preview">My dear,<br>there are some things<br>I wanted you to know…</div><div class="letter-flourish">♡</div></div>
 <div class="flap" id="flap"><div class="flap-front"></div><div class="flap-back"></div></div>
 <div class="cover-details">
 <div class="airmail">SPECIAL DELIVERY · PAR AVION</div>
-<div class="stamp"><b>✿</b><small>POSTE · 01</small></div>
+<div class="stamp"><b>🧸</b><small>POSTE · 01</small></div>
 <div class="postmark">WITH<br>LOVE<br>♥</div>
 <div class="cover-copy"><h1>A letter for you</h1><p>some words are worth keeping</p></div>
 <div class="address">SEALED WITH LOVE · OPEN WHEN YOU'RE READY</div>
@@ -164,18 +197,19 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 <div class="env-pocket"></div>
 <div class="seal" id="seal"><span>♥</span></div>
 </div>
+<div class="bear-paw paw-left" aria-hidden="true"></div><div class="bear-paw paw-right" aria-hidden="true"></div>
 <button class="open-btn" id="openBtn">Open your letter&nbsp; ♥</button>
 <div class="instruction">Turn your sound up. There’s music. (Coming soon)</div>
 </div>
 </section>
 <article class="letter-content" id="letterContent">
 <div class="letter-inner">
-<div class="letter-date">A note from the heart · made just for you</div>
-<h2>My dear friend,</h2>
-<p>Some words deserve a little more than a message on a screen. They deserve a quiet moment, a beautiful page, and the time it takes to read them slowly.</p>
-<p>I made this little letter to remind you that you are appreciated more than you probably realise. Thank you for the laughter, the memories, the kindness, and all the small moments that somehow become the big ones.</p>
-<p>Wherever life takes us next, I hope you never forget how much light you bring into the lives around you. This is just a small note, but every word comes with a whole lot of warmth.</p>
-<div class="signature">With all my heart ♥</div>
+<div class="letter-date">31 December · written with love</div>
+<h2>My dearest,</h2>
+<p>Some words deserve more than a quick message on a screen. They deserve a quiet moment, a little space on a beautiful page, and the time it takes to read them slowly.</p>
+<p>I made this little letter because I wanted you to have something you could hold onto. I hope you know how deeply you are appreciated. Thank you for the laughter, the memories, the kindness, and all those little moments that have quietly become so important to me.</p>
+<p>Wherever life takes us next, please never forget how much warmth you bring into the lives around you. If you ever need a reminder, come back to this little note and read it again. Every word was written with you in mind.</p>
+<div class="signature">Always, with love ♡</div>
 <section class="memory-section">
 <h3>Our little moments</h3><div class="memory-intro">A few pages from a story worth keeping.</div>
 <div class="memory"><div class="memory-photo">Your favourite photograph</div><div class="memory-caption">The days that made us smile.</div></div>
