@@ -18,7 +18,7 @@
 @media(max-width:600px){.topbar .brand{font-size:25px;letter-spacing:.04em}}
 
 /* Clear, guided personalisation layout */
-.step-page[data-page="3"] .panel-head{margin-bottom:26px}
+.step-page[data-page="2"] .panel-head{margin-bottom:26px}
 .touch-section{padding:22px 0;border-top:1px solid #eee5d9}
 .touch-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
 .touch-number{width:38px;height:38px;flex:none;border-radius:12px;background:#f2e8d9;color:#87413f;display:grid;place-items:center;font:700 13px "DM Sans";letter-spacing:.04em}
@@ -118,32 +118,13 @@
 <main class="shell">
 <div class="intro"><div class="eyebrow">A little space to create something meaningful</div><h1>Let's make something special.</h1><p>No design skills needed. Just choose an occasion and make it yours.</p></div>
 <div class="progress" aria-label="Creation progress">
-<div class="stepdot active" data-stepdot="1"><span class="num">1</span> Theme</div><div class="step-line"></div>
-<div class="stepdot" data-stepdot="2"><span class="num">2</span> Occasion</div><div class="step-line"></div>
-<div class="stepdot" data-stepdot="3"><span class="num">3</span> Your message</div><div class="step-line"></div>
-<div class="stepdot" data-stepdot="4"><span class="num">4</span> Personal touches</div>
-</div>
-<div class="step-page" data-page="1">
-<div class="panel-head"><h2>What would you love to make?</h2><p>Start with the moment you want to celebrate. We’ll help you find the words and turn them into something worth sharing.</p></div>
-<div class="theme-grid">
-<article class="theme-card" data-theme-card="classic-front">
-<button class="theme-card-preview" type="button" data-theme-preview="classic-front" aria-label="Preview the Classic theme">
-<div class="theme-real-preview" aria-hidden="true">
-<div class="theme-real-stage"><div class="theme-real-bear"></div><div class="theme-real-envelope"><div class="theme-real-details"><span class="theme-real-stamp">POSTE<br>01</span><span class="theme-real-copy">A letter for you</span><small>SEALED WITH LOVE · OPEN WHEN YOU'RE READY</small></div><div class="theme-real-flap"></div></div></div>
-<div class="theme-real-paper"><small>31 DECEMBER · WRITTEN WITH LOVE</small><strong>My dearest,</strong><p>Some words deserve more than a quick message on a screen. They deserve a quiet moment and a beautiful page.</p><i>Always, with love</i></div>
-<div class="theme-real-memories"><span></span><span></span><span></span></div>
-</div>
-<span class="theme-card-preview-label">Tap to preview the full experience ↗</span>
-</button>
-<div class="theme-card-copy"><strong>Classic</strong><small>The original Lexora keepsake: a personalised opening, letter, signature and memory gallery.</small></div>
-<div class="theme-actions"><button class="theme-select" type="button" data-theme-select="classic-front">Select this theme</button><button class="theme-preview" type="button" data-theme-preview="classic-front">Preview</button></div>
-</article>
-</div>
-<div class="actions"><span class="save-state">Your design will be used throughout your letter.</span><button class="btn primary next">Continue →</button></div>
+<div class="stepdot active" data-stepdot="1"><span class="num">1</span> Occasion</div><div class="step-line"></div>
+<div class="stepdot" data-stepdot="2"><span class="num">2</span> Your message</div><div class="step-line"></div>
+<div class="stepdot" data-stepdot="3"><span class="num">3</span> Personal touches</div>
 </div>
 <div class="layout">
 <section class="panel">
-<div class="step-page hidden" data-page="2">
+<div class="step-page hidden" data-page="1">
 <div class="panel-head"><h2>What would you love to make?</h2><p>Choose a moment to get started. You can make every word your own in the next step.</p></div>
 <div class="occasion-grid">
 <button class="occasion selected" data-occasion="Birthday" data-emoji="🎂"><span class="emoji">🎂</span><strong>Birthday</strong><small>A day worth celebrating</small></button>
@@ -173,7 +154,7 @@
 <div class="ai-card"><div class="ai-icon">✦</div><div><strong>Need a little help writing?</strong><p>Our AI writing helper will turn a few simple thoughts into a personal message. You stay in control and can edit every word.</p><button type="button" disabled title="AI writing will be connected in a later build">AI writing assistant · Coming soon</button></div></div>
 <div class="actions"><button class="btn secondary back">← Back</button><span class="save-state">Your words are saved on this device.</span><button class="btn primary next">Continue →</button></div>
 </div>
-<div class="step-page hidden" data-page="4">
+<div class="step-page hidden" data-page="3">
 <div class="panel-head"><h2>Add your personal touches.</h2><p>These extras are optional. Your letter is already special without them.</p></div>
 <section class="touch-section" id="writingStyle" aria-labelledby="writingStyleTitle">
 <div class="touch-heading"><span class="touch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><div><h3 id="writingStyleTitle">Font</h3><p>Choose how the words in your letter will look.</p></div><span class="section-status" id="fontStatus">Selected</span></div>
@@ -222,7 +203,7 @@
 </div>
 <script>
 (function(){
-const state={step:1,theme:"",occasion:"Birthday",emoji:"🎂",font:"Caveat",photos:[],sound:"none"};
+const state={step:1,theme:"classic-front",occasion:"Birthday",emoji:"🎂",font:"Caveat",photos:[],sound:"none"};
 const $=id=>document.getElementById(id);
 const templates={
 birthday:{greeting:"Happy birthday,",message:"I hope today reminds you how loved and appreciated you are. May this new chapter bring you beautiful surprises, genuine happiness, and countless reasons to smile. You deserve all the good things life has to offer."},
@@ -316,9 +297,9 @@ $("photoStatus").textContent=state.photos.length?state.photos.length+" of 3 adde
 $("count").textContent=message.length+" / 1800";
 try{localStorage.setItem("littleKeepsakeDraft",JSON.stringify({theme:state.theme,occasion:state.occasion,emoji:state.emoji,font:state.font,recipient:val("recipient"),sender:val("sender"),greeting:val("greeting"),message:val("message"),sound:state.sound,photos:state.photos.map(p=>({caption:p.caption,url:p.url}))}))}catch(e){$("count").textContent=message.length+" / 1800 · storage full"}
 }
-function showStep(n){state.step=n;document.querySelectorAll(".step-page").forEach(p=>p.classList.toggle("hidden",Number(p.dataset.page)!==n));document.querySelectorAll("[data-stepdot]").forEach(d=>{const k=Number(d.dataset.stepdot);d.classList.toggle("active",k===n);d.classList.toggle("done",k<n);d.querySelector(".num").textContent=k<n?"✓":String(k)});window.scrollTo({top:0,behavior:"smooth"});updatePreview()}
-document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.occasion=b.dataset.occasion;state.emoji=b.dataset.emoji;usedMessages[state.occasion]=[];const t=templates[state.occasion];$("generateNote").textContent="100 thoughtful messages available for this occasion.";$("greeting").value=t.greeting;$("message").value=t.message;updatePreview()}));
-document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{if(state.step===1&&!state.theme){$("publishFeedback").textContent="Please preview and select a theme before continuing.";$("publishFeedback").classList.add("show");return}if(state.step===2&&!val("message")){$("message").focus();$("message").placeholder="Add a few words first, or choose a suggested message below.";return}showStep(Math.min(4,state.step+1))}));
+function showStep(n){state.step=Math.max(1,Math.min(3,n));n=state.step;document.querySelectorAll(".step-page").forEach(p=>p.classList.toggle("hidden",Number(p.dataset.page)!==n));document.querySelectorAll("[data-stepdot]").forEach(d=>{const k=Number(d.dataset.stepdot);d.classList.toggle("active",k===n);d.classList.toggle("done",k<n);d.querySelector(".num").textContent=k<n?"✓":String(k)});window.scrollTo({top:0,behavior:"smooth"});updatePreview()}
+document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.occasion=b.dataset.occasion;state.emoji=b.dataset.emoji;state.theme=state.occasion.toLowerCase().includes("new year")?"new-year-2027":state.occasion.toLowerCase().includes("christmas")?"christmas":"classic-front";usedMessages[state.occasion]=[];const t=templates[state.occasion];$("generateNote").textContent="100 thoughtful messages available for this occasion.";$("greeting").value=t.greeting;$("message").value=t.message;updatePreview()}));
+document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{if(state.step===2&&!val("message")){$("message").focus();$("message").placeholder="Add a few words first, or choose a suggested message below.";return}showStep(Math.min(3,state.step+1))}));
 document.querySelectorAll(".back").forEach(b=>b.addEventListener("click",()=>showStep(Math.max(1,state.step-1))));
 ["recipient","sender","greeting","message"].forEach(id=>$(id).addEventListener("input",updatePreview));
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const base=templates[state.occasion].message;const first=base.split(/[.!?]/).filter(Boolean)[0];$("message").value=b.dataset.copy==="starter"?base:b.dataset.copy==="short"?(first?first.trim()+".":"Sending you warm wishes today."):(base?base+" Please always remember how much you mean to me.":"You are appreciated more than words can say. Please always remember how much you mean to me.");updatePreview()}));
@@ -338,7 +319,7 @@ $("copyPublish").addEventListener("click",async()=>{if(!currentPublishedUrl)retu
 $("sharePublish").addEventListener("click",async()=>{if(!currentPublishedUrl)return;if(navigator.share){try{await navigator.share({title:"A letter for you | Lexora",text:"I made something special for you.",url:currentPublishedUrl});}catch(e){if(e.name!=="AbortError")showFeedback("You can copy the link above and send it to your friend.");}}else{try{await navigator.clipboard.writeText(currentPublishedUrl);$("sharePublish").textContent="Copied!";setTimeout(()=>$("sharePublish").textContent="Share link",1800);}catch(e){showFeedback("Press and hold the link above to copy it.");}}});
 $("closePreview").addEventListener("click",()=>$("previewOverlay").classList.remove("show"));
 $("previewOverlay").addEventListener("click",e=>{if(e.target===$("previewOverlay"))$("previewOverlay").classList.remove("show")});
-try{const saved=JSON.parse(localStorage.getItem("littleKeepsakeDraft")||"null");if(saved){state.occasion=saved.occasion||state.occasion;state.emoji=saved.emoji||state.emoji;state.font=saved.font||state.font;["recipient","sender","greeting","message"].forEach(k=>{if(saved[k])$(k).value=saved[k]});state.sound=saved.sound||"none";if(saved.theme){state.theme=saved.theme;selectTheme(state.theme)}state.photos=(saved.photos||[]).slice(0,3);renderPhotos();const card=document.querySelector('.occasion[data-occasion="'+CSS.escape(state.occasion)+'"]');if(card){document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));card.classList.add("selected")}const font=document.querySelector('.font-choice[data-font="'+CSS.escape(state.font)+'"]');if(font){document.querySelectorAll(".font-choice").forEach(x=>x.classList.remove("active"));font.classList.add("active")}const sound=document.querySelector('input[name="sound"][value="'+state.sound+'"]');if(sound)sound.checked=true}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("littleKeepsakeDraft")||"null");if(saved){state.occasion=saved.occasion||state.occasion;state.emoji=saved.emoji||state.emoji;state.font=saved.font||state.font;["recipient","sender","greeting","message"].forEach(k=>{if(saved[k])$(k).value=saved[k]});state.sound=saved.sound||"none";state.theme=state.occasion.toLowerCase().includes("new year")?"new-year-2027":state.occasion.toLowerCase().includes("christmas")?"christmas":"classic-front";state.photos=(saved.photos||[]).slice(0,3);renderPhotos();const card=document.querySelector('.occasion[data-occasion="'+CSS.escape(state.occasion)+'"]');if(card){document.querySelectorAll(".occasion").forEach(x=>x.classList.remove("selected"));card.classList.add("selected")}const font=document.querySelector('.font-choice[data-font="'+CSS.escape(state.font)+'"]');if(font){document.querySelectorAll(".font-choice").forEach(x=>x.classList.remove("active"));font.classList.add("active")}const sound=document.querySelector('input[name="sound"][value="'+state.sound+'"]');if(sound)sound.checked=true}}catch(e){}
 $("generateNote").textContent="100 thoughtful messages available for this occasion.";
 updatePreview();
 })();
