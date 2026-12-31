@@ -161,6 +161,11 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .letter-date{font-size:17px}
 }
 
+/* Use the uploaded transparent teddy artwork as the independent bear layer. */
+.bear{display:block;top:1%;width:clamp(220px,34vw,300px);height:auto;opacity:1;transform:translate(-50%,0) scale(1);z-index:3;object-fit:contain;pointer-events:none;filter:drop-shadow(0 9px 12px #4d33252b)}
+.scene.opening .bear,.scene.opened .bear{opacity:1;transform:translate(-50%,0) scale(1)}
+.scene.opened .bear{opacity:0;transform:translate(-50%,-12px) scale(.9)}
+@media(max-width:600px){.bear{top:1%;width:clamp(190px,54vw,235px)}}
 </style>
 </head>
 <body>
@@ -168,21 +173,8 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 <div class="kicker">A little something, made just for you</div>
 <div class="stage" id="stage">
 <div class="stage-shadow"></div>
-<!-- Independent teddy layer: behind the paper, never printed on the letter. -->
-<svg class="bear" viewBox="0 0 200 190" role="img" aria-label="A little teddy bear peeking from behind the letter">
-<defs><radialGradient id="fur" cx="35%" cy="25%"><stop stop-color="#e9c99e"/><stop offset=".58" stop-color="#bd8b5d"/><stop offset="1" stop-color="#875b3f"/></radialGradient><radialGradient id="muzzle"><stop stop-color="#f8e7cd"/><stop offset="1" stop-color="#d8b58e"/></radialGradient></defs>
-<ellipse cx="100" cy="177" rx="70" ry="10" fill="#5a3b2a" opacity=".13"/>
-<path d="M42 182Q30 137 49 116Q67 94 100 99Q133 94 151 116Q170 137 158 182Z" fill="url(#fur)" stroke="#875b3f" stroke-width="2"/>
-<ellipse cx="56" cy="47" rx="29" ry="32" fill="url(#fur)" stroke="#875b3f" stroke-width="3"/><ellipse cx="144" cy="47" rx="29" ry="32" fill="url(#fur)" stroke="#875b3f" stroke-width="3"/>
-<ellipse cx="56" cy="48" rx="14" ry="17" fill="#e7c39b"/><ellipse cx="144" cy="48" rx="14" ry="17" fill="#e7c39b"/>
-<path d="M49 79Q48 17 100 15Q152 17 151 79Q151 126 100 132Q49 126 49 79Z" fill="url(#fur)" stroke="#875b3f" stroke-width="3"/>
-<ellipse cx="100" cy="91" rx="34" ry="27" fill="url(#muzzle)"/><ellipse cx="100" cy="81" rx="8" ry="6" fill="#493128"/>
-<path d="M100 87Q96 99 87 100M100 87Q104 99 113 100" fill="none" stroke="#76503d" stroke-width="2.5" stroke-linecap="round"/>
-<ellipse cx="79" cy="68" rx="5" ry="7" fill="#34241e"/><ellipse cx="121" cy="68" rx="5" ry="7" fill="#34241e"/>
-<circle cx="68" cy="92" r="7" fill="#d9897c" opacity=".42"/><circle cx="132" cy="92" r="7" fill="#d9897c" opacity=".42"/>
-<path d="M90 117Q100 128 110 117" fill="none" stroke="#875b3f" stroke-width="2"/>
-<path d="M91 137Q100 146 109 137" fill="none" stroke="#a24d4b" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<!-- The real transparent teddy image from this repository, layered behind the envelope. -->
+<img class="bear" src="https://raw.githubusercontent.com/DevOlayes/learneducate/main/Teddybear.png" alt="A fluffy golden teddy bear with a red satin bow, sitting behind the letter">
 <div class="envelope" id="envelope">
 <div class="env-back"></div><div class="env-lining"></div>
 <div class="letter" id="letter"><div class="letter-heading">A little note for you</div><div class="letter-preview">My dear,<br>there are some things<br>I wanted you to know…</div><div class="letter-flourish">♡</div></div>
@@ -197,7 +189,6 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 <div class="env-pocket"></div>
 <div class="seal" id="seal"><span>♥</span></div>
 </div>
-<div class="bear-paw paw-left" aria-hidden="true"></div><div class="bear-paw paw-right" aria-hidden="true"></div>
 <button class="open-btn" id="openBtn">Open your letter&nbsp; ♥</button>
 <div class="instruction">Turn your sound up. There’s music. (Coming soon)</div>
 </div>
