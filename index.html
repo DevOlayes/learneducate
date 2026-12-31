@@ -205,6 +205,38 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
  .scene.opened + .letter-content{width:92%;margin:-155px auto 70px 2%;padding:38px 25px}
 }
 
+
+/* Accessibility and finishing pass based on the latest mobile screenshots. */
+/* Keep the introductory line clear of the teddy; remove it during the reading view. */
+.kicker{left:0;right:0;width:100%;text-align:center;z-index:8;color:#51391f;letter-spacing:.2em;text-shadow:0 1px 0 #f8d98d}
+.scene.opened .kicker{opacity:0;visibility:hidden}
+
+/* Full airmail edging: all four sides, not only the top stripe. */
+.envelope:before{content:"";position:absolute;inset:0;z-index:11;border:10px solid transparent;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(135deg,#426777 0 5px,#f7ecd8 5px 10px,#a64a46 10px 15px,#f7ecd8 15px 20px) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* Restore a visible, raised royal wax seal on the envelope. */
+.seal{display:grid;top:72%;width:clamp(54px,8vw,68px);z-index:12;background:radial-gradient(circle at 32% 24%,#d77b68 0,#a9433e 48%,#702b31 100%);border:2px solid #7d3034;box-shadow:0 7px 12px #43251d66,inset 0 2px 5px #ffd0b366,inset 0 -5px 7px #4c1d2366}
+.seal:before{inset:6px;border:1px solid #f0b7a080}
+.seal:after{inset:-4px;border:2px dotted #c978688c}
+.seal span{font:700 24px "Playfair Display",serif;color:#f9dfbd;text-shadow:0 1px 2px #572322}
+.seal span:before{content:"♛";display:block;font:16px Georgia,serif;line-height:1;color:#f9dfbd;margin-bottom:-2px}
+.scene.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(18deg)}
+@media(max-width:600px){.seal{top:72%;width:54px}.seal span{font-size:20px}.seal span:before{font-size:13px}}
+
+/* The paper starts fully concealed. It only becomes visible as the opened
+   envelope releases it, rather than showing through the envelope while moving. */
+.letter{opacity:0;transform:translateY(46%);z-index:4;transition:opacity .35s ease .28s,transform 1.35s cubic-bezier(.18,.78,.18,1) .28s}
+.scene.opening .letter{opacity:1;transform:translateY(-7%);z-index:6;transition-delay:.38s}
+.scene.opened .letter{opacity:0;transform:translateY(-110%) scale(1.08);z-index:10;transition-delay:0s}
+.scene.opened .env-pocket{opacity:0;transition:opacity .35s ease}
+
+/* Make the repeat action unmistakable and the closing footer easy to read. */
+.again{min-height:52px;min-width:190px;margin:54px auto 0;padding:16px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#9f403c,#762d34);color:#fff9ed;font:800 12px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 9px 22px #5b2d2638;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.again:hover{transform:translateY(-3px);background:linear-gradient(135deg,#ad4a43,#87333b);box-shadow:0 13px 26px #5b2d264a}
+.again:active{transform:translateY(0)}
+.footer-note{max-width:calc(100% - 32px);margin:28px auto 34px;padding:12px 16px;color:#4f351d;font:800 11px/1.5 "DM Sans",sans-serif;letter-spacing:.14em;text-align:center;text-shadow:0 1px 0 #f7d98d}
+@media(max-width:600px){.footer-note{font-size:10px;letter-spacing:.1em;margin-top:24px}.again{margin-top:42px;min-height:50px}}
+
 </style>
 </head>
 <body>
