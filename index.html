@@ -280,6 +280,16 @@ body{background:radial-gradient(ellipse at 50% 20%,#f2ca75 0,#dfb45f 48%,#c99542
 .scene.opened .letter{z-index:12}
 .scene.reading .letter{z-index:12}
 
+
+/* Preserve the printed envelope artwork while the paper emerges.
+   The paper is layered above it, so the artwork is naturally covered only
+   where the paper physically overlaps; it should not be globally hidden. */
+.scene.opening .cover-details,
+.scene.opened .cover-details{opacity:1;visibility:visible}
+.scene.opened .envelope{opacity:1}
+.scene.reading .cover-details{opacity:0;transition:opacity .35s ease}
+.scene.reading .envelope{opacity:0;transition:opacity .45s ease}
+
 </style>
 </head>
 <body>
