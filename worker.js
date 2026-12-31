@@ -21,7 +21,10 @@ async function publishLetter(request, env) {
   const sender = String(data.sender_name || "").slice(0,120);
   const greeting = String(data.greeting || "").slice(0,180);
   const font = ["Caveat","Great Vibes","Playfair Display","Quicksand"].includes(data.font_family) ? data.font_family : "Caveat";
-  const music = ["none","soft-piano","warm-acoustic","celebration"].includes(data.music_choice) ? data.music_choice : "none";
+  const validMusicIds = new Set(["none","soundhelix-01","soundhelix-02","soundhelix-03","soundhelix-04","soundhelix-05","soundhelix-06","soundhelix-07","soundhelix-08","soundhelix-09","soundhelix-10","soundhelix-11","soundhelix-12","soundhelix-13","soundhelix-14","soundhelix-15"]);
+  const legacyMusic = {"soft-piano":"soundhelix-01","warm-acoustic":"soundhelix-02","celebration":"soundhelix-03"};
+  const requestedMusic = legacyMusic[data.music_choice] || data.music_choice;
+  const music = validMusicIds.has(requestedMusic) ? requestedMusic : "none";
   const cleanPhotos = photos.map(p=>({data:p.data,caption:String(p.caption||"").slice(0,120)}));
   const title = recipient ? "A letter for " + recipient : "A personal letter";
   try {
@@ -41,7 +44,12 @@ function renderPublishedLetter(letter) {
   const greeting = escapeHtml(letter.greeting || "A little note for you,");
   const message = escapeHtml(letter.message || "").replace(/\r?\n/g,"<br>");
   const sender = letter.sender_name ? escapeHtml(letter.sender_name) : "";
-  const inner = '<div class="letter-date">'+date+' · made with care</div><h2>'+greeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>';
+  const legacyMusic = {"soft-piano":"soundhelix-01","warm-acoustic":"soundhelix-02","celebration":"soundhelix-03"};
+  const selectedMusic = legacyMusic[letter.music_choice] || letter.music_choice || "none";
+  const musicTracks = {"soundhelix-01":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3","soundhelix-02":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3","soundhelix-03":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3","soundhelix-04":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3","soundhelix-05":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3","soundhelix-06":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3","soundhelix-07":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3","soundhelix-08":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3","soundhelix-09":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3","soundhelix-10":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3","soundhelix-11":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3","soundhelix-12":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3","soundhelix-13":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3","soundhelix-14":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3","soundhelix-15":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"};
+  const selectedMusicUrl = musicTracks[selectedMusic] || "";
+  const musicBlock = selectedMusicUrl ? '<div class="letter-music"><button type="button" id="letterMusicToggle" aria-label="Play letter music">▶ Play soundtrack</button><span id="letterMusicStatus">Optional background music</span><small>Music: SoundHelix · T. Schürger</small><audio id="letterMusicAudio" src="'+selectedMusicUrl+'" preload="none" loop></audio></div>' : "";
+  const inner = '<div class="letter-date">'+date+' · made with care</div><h2>'+greeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>'+musicBlock;
   const start = page.indexOf('<div class="letter-inner">');
   const end = page.indexOf('</div>\n</article>',start);
   if(start>=0&&end>start) page=page.slice(0,start)+'<div class="letter-inner">'+inner+page.slice(end);
@@ -174,7 +182,8 @@ body.theme-new-year .newyear-open-heading{display:none;position:absolute;z-index
 `;
   }
   if(holiday==="new-year") page=page.replace('<script>\nconst scene=','<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>\n<script>\nconst scene=');
-  page=page.replace('</style>',holidayCss+' .newyear-envelope-decor,.newyear-letter-decor{display:none} .published-message{font-size:clamp(22px,4.5vw,30px);line-height:1.6;color:#55453a}.memory-photo img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;border-radius:5px} </style>');
+  page=page.replace('</style>',holidayCss+' .letter-music{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 4px;padding:14px 16px;border:1px solid #e7dccb;border-radius:13px;background:#fffaf2;width:min(100%,330px);text-align:center}.letter-music button{border:0;border-radius:24px;padding:10px 18px;background:#8e4140;color:#fff;font:700 11px "DM Sans",sans-serif;cursor:pointer}.letter-music span{font:11px "DM Sans",sans-serif;color:#766a5e}.letter-music small{font:9px "DM Sans",sans-serif;color:#9a8c7d}body.theme-new-year .letter-music{background:#fff8e9;border-color:#d4b66e}body.theme-new-year .letter-music button{background:linear-gradient(145deg,#e8c875,#b88735);color:#172344} .newyear-envelope-decor,.newyear-letter-decor{display:none} .published-message{font-size:clamp(22px,4.5vw,30px);line-height:1.6;color:#55453a}.memory-photo img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;border-radius:5px} </style>');
+  if(selectedMusicUrl) page=page.replace("</body>",'<script>(function(){const audio=document.getElementById("letterMusicAudio");const button=document.getElementById("letterMusicToggle");const status=document.getElementById("letterMusicStatus");if(!audio||!button)return;button.addEventListener("click",async function(){if(audio.paused){try{await audio.play();button.textContent="Ⅱ Pause soundtrack";button.setAttribute("aria-label","Pause letter music");status.textContent="Now playing";}catch(e){status.textContent="Music could not be played. Please try again.";}}else{audio.pause();button.textContent="▶ Play soundtrack";button.setAttribute("aria-label","Play letter music");status.textContent="Paused";}});audio.addEventListener("ended",function(){button.textContent="▶ Play soundtrack";status.textContent="Finished";});audio.addEventListener("error",function(){status.textContent="Music is temporarily unavailable.";});})();<\/script></body>');
   return page;
 }
 export default {
