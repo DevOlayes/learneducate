@@ -72,7 +72,9 @@ function renderPublishedLetter(letter) {
     selectedMusicUrl=musicTracks[selectedMusic];
     musicBlock='<div class="letter-music"><button type="button" id="letterMusicToggle" aria-label="Play letter music">▶ Play soundtrack</button><span id="letterMusicStatus">Optional background music</span><small>Music: SoundHelix · T. Schürger</small><audio id="letterMusicAudio" src="'+selectedMusicUrl+'" preload="none" loop></audio></div>';
   }
-  const inner = '<div class="letter-date">'+date+' · made with care</div><h2>'+greeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>'+musicBlock;
+  const recipientName = String(letter.recipient_name || "").trim();
+  const recipientLine = recipientName ? '<div class="letter-recipient">For '+escapeHtml(recipientName)+' ❤️</div>' : "";
+  const inner = '<div class="letter-date">'+date+' · made with care</div>'+recipientLine+'<h2>'+greeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>'+musicBlock;
   const start = page.indexOf('<div class="letter-inner">');
   const end = page.indexOf('</div>\n</article>',start);
   if(start>=0&&end>start) page=page.slice(0,start)+'<div class="letter-inner">'+inner+page.slice(end);
@@ -112,13 +114,16 @@ function renderPublishedLetter(letter) {
     page=page.replace('<div class="airmail">SPECIAL DELIVERY · PAR AVION</div>','<div class="airmail">MIDNIGHT EDITION · 2027</div>');
     page=page.replace('<div class="stamp"><b>🧸</b><small>POSTE · 01</small></div>','<div class="stamp"><b>2027</b><small>NEW YEAR</small></div>');
     page=page.replace('<div class="postmark">WITH<br>LOVE<br>♥</div>','<div class="postmark">A NEW<br>CHAPTER<br>✦</div>');
-    page=page.replace('<div class="cover-copy"><h1>A letter for you</h1><p>some words are worth keeping</p></div>','<div class="cover-copy"><h1>Happy New Year 2027</h1><p>NEW DREAMS · NEW BEGINNINGS</p></div>');
+    page=page.replace('<div class="cover-copy"><h1>A letter for you</h1><p>some words are worth keeping</p></div>','<div class="cover-copy"><h1>Happy New Year 2027</h1><p>NEW DREAMS · NEW BEGINNINGS</p><div class="ny-recipient">To '+escapeHtml(recipientName||"Someone special")+' ❤️</div></div>');
     page=page.replace('<div class="address">SEALED WITH LOVE · OPEN WHEN YOU\'RE READY</div>','<div class="address">A LITTLE WISH FOR THE YEAR AHEAD</div>');
     page=page.replace('<div class="seal" id="seal"><span>♥</span></div>','<div class="seal" id="seal"><span>✦</span></div>');
     page=page.replace('<button class="open-btn" id="openBtn">Open your letter&nbsp; ♥</button>','<button class="open-btn" id="openBtn">Open your New Year letter&nbsp; ✦</button>');
     holidayCss = `
       body.theme-new-year{background:radial-gradient(ellipse at 50% 0%,#253c70 0,#111d3b 48%,#080f22 100%);--paper:#fff7e4;--gold:#e7c36e;--wine:#172b53;color:#f9edcf}
       body.theme-new-year .scene{background:radial-gradient(ellipse at 50% 12%,#243b6b99,transparent 58%)}
+      body.theme-new-year .ny-recipient{margin-top:10px;font:700 clamp(25px,4.2vw,39px)/1.15 "Caveat",cursive;letter-spacing:.02em;color:#76502f;text-shadow:0 1px #fff9}
+      body.theme-new-year .letter-recipient{text-align:center;margin:18px 0 4px;font:700 clamp(27px,4.5vw,38px)/1.15 "Caveat",cursive;color:#8a6240}
+      body.theme-new-year .letter-content h2{margin-top:14px}
       body.theme-new-year .scene:before{width:min(92vw,850px);border:1px solid #e6c36b55;box-shadow:0 0 70px #e5b95718}
       body.theme-new-year .scene:after{width:min(76vw,700px);border:1px dashed #e6c36b44;opacity:.9}
       body.theme-new-year .stage:before{content:"";position:absolute;inset:-8% -5%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 13% 23%,#f7d77c 0 1px,transparent 2px),radial-gradient(circle at 17% 19%,#f7d77c 0 2px,transparent 3px),radial-gradient(circle at 83% 16%,#77a9ff 0 2px,transparent 3px),radial-gradient(circle at 78% 22%,#f7d77c 0 1px,transparent 2px),radial-gradient(circle at 50% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 13% 23%,transparent 0 35px,#e7bd65aa 36px 37px,transparent 39px),radial-gradient(circle at 83% 16%,transparent 0 28px,#8bb5ff99 29px 30px,transparent 32px);filter:drop-shadow(0 0 12px #e6bd65)}
