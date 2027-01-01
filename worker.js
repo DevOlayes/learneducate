@@ -25,6 +25,7 @@ async function publishLetter(request, env) {
   const greeting = String(data.greeting || "").slice(0,180);
   const font = ["Caveat","Great Vibes","Playfair Display","Quicksand"].includes(data.font_family) ? data.font_family : "Caveat";
   const validMusicIds = new Set(["none","soundhelix-01","soundhelix-02","soundhelix-03","soundhelix-04","soundhelix-05","soundhelix-06","soundhelix-07","soundhelix-08","soundhelix-09","soundhelix-10","soundhelix-11","soundhelix-12","soundhelix-13","soundhelix-14","soundhelix-15"]);
+  const isPrivateJagiyaLetter = String(letter.slug || "") === "03a8ffa1acd54a4b9ffabe92aea262c4";
   const legacyMusic = {"soft-piano":"soundhelix-01","warm-acoustic":"soundhelix-02","celebration":"soundhelix-03"};
   const requestedMusic = legacyMusic[data.music_choice] || data.music_choice;
   let music = validMusicIds.has(requestedMusic) ? requestedMusic : "none";
@@ -77,7 +78,6 @@ function renderPublishedLetter(letter) {
     musicBlock='<div class="letter-music"><button type="button" id="letterMusicToggle" aria-label="Play letter music">▶ Play soundtrack</button><span id="letterMusicStatus">Optional background music</span><small>Music: SoundHelix · T. Schürger</small><audio id="letterMusicAudio" src="'+selectedMusicUrl+'" preload="none" loop></audio></div>';
   }
   const recipientName = String(letter.recipient_name || "").trim();
-  const isPrivateJagiyaLetter = String(letter.slug || "") === "03a8ffa1acd54a4b9ffabe92aea262c4";
   const displayedGreeting = isPrivateJagiyaLetter ? "My Dear " + escapeHtml(recipientName || "Jagiya") + " ❤️" : greeting;
   const recipientLine = recipientName && !isPrivateJagiyaLetter ? '<div class="letter-recipient">For '+escapeHtml(recipientName)+' ❤️</div>' : "";
   const inner = '<div class="letter-date">'+date+' · made with care</div>'+recipientLine+'<h2>'+displayedGreeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>'+musicBlock;
