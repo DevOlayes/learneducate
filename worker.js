@@ -59,6 +59,7 @@ function renderPublishedLetter(letter) {
   const selectedMusic = legacyMusic[letter.music_choice] || letter.music_choice || "none";
   const musicTracks = {"soundhelix-01":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3","soundhelix-02":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3","soundhelix-03":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3","soundhelix-04":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3","soundhelix-05":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3","soundhelix-06":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3","soundhelix-07":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3","soundhelix-08":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3","soundhelix-09":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3","soundhelix-10":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3","soundhelix-11":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3","soundhelix-12":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3","soundhelix-13":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3","soundhelix-14":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3","soundhelix-15":"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"};
   let musicBlock = "";
+  let selectedMusicUrl = "";
   const external = String(selectedMusic).split("|");
   if(external[0]==="external"&&external.length===4){
     const provider=external[1],kind=external[2],trackId=external[3];
@@ -68,7 +69,7 @@ function renderPublishedLetter(letter) {
       musicBlock='<div class="letter-music"><iframe title="YouTube music player" src="https://www.youtube.com/embed/'+trackId+'?rel=0" width="100%" height="190" style="border:0;border-radius:12px" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><small>Music provided through YouTube.</small></div>';
     }
   }else if(musicTracks[selectedMusic]){
-    const selectedMusicUrl=musicTracks[selectedMusic];
+    selectedMusicUrl=musicTracks[selectedMusic];
     musicBlock='<div class="letter-music"><button type="button" id="letterMusicToggle" aria-label="Play letter music">▶ Play soundtrack</button><span id="letterMusicStatus">Optional background music</span><small>Music: SoundHelix · T. Schürger</small><audio id="letterMusicAudio" src="'+selectedMusicUrl+'" preload="none" loop></audio></div>';
   }
   const inner = '<div class="letter-date">'+date+' · made with care</div><h2>'+greeting+'</h2><p class="published-message" style="font-family:\''+font+'\',cursive;white-space:pre-wrap;">'+message+'</p><div class="signature">'+(sender?'With love,<br>'+sender:'With love')+'</div>'+musicBlock;
