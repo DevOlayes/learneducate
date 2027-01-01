@@ -48,6 +48,7 @@ async function publishLetter(request, env) {
   }
 }
 function renderPublishedLetter(letter) {
+  const isPrivateJagiyaLetter = String(letter.slug || "") === "03a8ffa1acd54a4b9ffabe92aea262c4";
   let page = recipient;
   const occasion = String(letter.occasion || "").trim().toLowerCase();
   const holiday = occasion.includes("christmas") ? "christmas" : (occasion.includes("new year") ? "new-year" : "classic");
