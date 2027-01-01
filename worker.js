@@ -84,13 +84,12 @@ function renderPublishedLetter(letter) {
   if(start>=0&&end>start) page=page.slice(0,start)+'<div class="letter-inner">'+inner+page.slice(end);
   let photos=[];
   try { photos=JSON.parse(letter.photos_json||"[]")||[]; } catch {}
-  const memoryStart=page.indexOf('<section class="memory-section">');
-  const memoryEnd=page.indexOf('</section>',memoryStart)+10;
-  if(memoryStart>=0&&memoryEnd>memoryStart){
+  if(photos.length){
     const memoryTitle=holiday==="new-year"?"A look back at 2026":"Memories worth keeping";
     const memoryIntro=holiday==="new-year"?"A few moments that made the year unforgettable.":"Little moments, thoughtfully chosen to be remembered.";
-    const memories=photos.length?'<section class="memory-section"><h3>'+memoryTitle+'</h3><div class="memory-intro">'+memoryIntro+'</div>'+photos.map(p=>'<div class="memory"><div class="memory-photo"><img src="'+escapeHtml(p.data)+'" alt="'+escapeHtml(p.caption||"A shared memory")+'"></div><div class="memory-caption">'+escapeHtml(p.caption||"A moment to remember")+'</div></div>').join("")+'</section>':"";
-    page=page.slice(0,memoryStart)+memories+page.slice(memoryEnd);
+    const memories='<section class="memory-section"><h3>'+memoryTitle+'</h3><div class="memory-intro">'+memoryIntro+'</div>'+photos.map(p=>'<div class="memory"><div class="memory-photo"><img src="'+escapeHtml(p.data)+'" alt="'+escapeHtml(p.caption||"A shared memory")+'"></div><div class="memory-caption">'+escapeHtml(p.caption||"A moment to remember")+'</div></div>').join("")+'</section>';
+    const articleEnd=page.indexOf("</article>");
+    if(articleEnd>=0) page=page.slice(0,articleEnd)+memories+page.slice(articleEnd);
   }
   page=page.replace('<div class="instruction">Turn your sound up. There’s music. (Coming soon)</div>',"");
   page=page.replace("<title>A Little Keepsake</title>","<title>"+escapeHtml(letter.title)+" | Lexora</title>");
